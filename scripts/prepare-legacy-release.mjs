@@ -8,7 +8,7 @@ export async function prepareLegacyRelease(out) {
  const destination=resolve(out);
  if(destination===resolve(source)) throw Error('Use a separate release worktree');
  await stat(resolve(destination,'.git'));
- const files=['index.html','portal-data.json','README.md','video-submission.mjs','scripts/build-learning.mjs','scripts/prepare-legacy-release.mjs'];
+ const files=['index.html','portal-data.json','README.md','video-submission.mjs','guide/nyuukai.html','scripts/build-learning.mjs','scripts/prepare-legacy-release.mjs'];
  for(const file of files) { await mkdir(dirname(resolve(destination,file)),{recursive:true}); await cp(resolve(source,file),resolve(destination,file)); }
  // Source and approved docs are retained, but the new portal's generated routes are not published.
  for(const folder of ['assets','videos','content','docs']) await cp(resolve(source,folder),resolve(destination,folder),{recursive:true});

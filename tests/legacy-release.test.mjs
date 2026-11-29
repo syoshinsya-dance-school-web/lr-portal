@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat,access} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
-test('legacy release publishes shared media and details without exposing new portal routes',async()=>{
+const legacyOnly=await access(new URL('new/index.html',root)).then(()=>false,()=>true);
+test('legacy release publishes shared media and details without exposing new portal routes',{skip:legacyOnly ? false : '旧専用配備worktreeで実行する検査'},async()=>{
  for(const missing of ['new/index.html','basics/index.html','basics/tasks.html','basics/lesson.html','basics/student.html']) await assert.rejects(access(new URL(missing,root)));
- for(const page of ['index.html','basics/nippo-taiken.html','basics/checkin.html','basics/taiken-taio.html']) {
+ for(const page of ['index.html','guide/nyuukai.html','basics/nippo-taiken.html','basics/checkin.html','basics/taiken-taio.html']) {
   const html=await readFile(new URL(page,root),'utf8');
   for(const [,value] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)) {
    if(/^https?:/.test(value)) continue;
