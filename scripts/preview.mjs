@@ -12,7 +12,7 @@ export function sitePath(pathname) {
   let path;
   try { path = decodeURIComponent(pathname).replace(/^\/lr-portal(?=\/|$)/, ''); } catch { return null; }
   if (path === '' || path.endsWith('/')) path += 'index.html';
-  if (!/^\/(?:index\.html|portal-data\.json|video-submission\.mjs|(?:basics|new)\/[a-z0-9-]+\.html|assets\/[a-z0-9-]+\.(?:css|mjs|png)|videos\/[a-z0-9-]+\.mp4)$/.test(path)) return null;
+  if (!/^\/(?:index\.html|portal-data\.json|video-submission\.mjs|(?:basics|new|guide)\/[a-z0-9-]+\.html|assets\/[a-z0-9-]+\.(?:css|mjs|png)|videos\/[a-z0-9-]+\.mp4)$/.test(path)) return null;
   const full = resolve(root, '.' + path);
   return full.startsWith(root.endsWith(sep) ? root : root + sep) ? full : null;
 }

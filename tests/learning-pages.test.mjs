@@ -5,7 +5,7 @@ import {createPreviewServer, sitePath} from '../scripts/preview.mjs';
 const root = new URL('../', import.meta.url);
 
 test('all learning page links, scripts, posters and media resolve within the Pages project', async () => {
- const pages = ['index.html', ...(await readdir(new URL('basics/',root))).filter(p=>p.endsWith('.html')).map(p=>'basics/'+p), ...(await readdir(new URL('new/',root))).filter(p=>p.endsWith('.html')).map(p=>'new/'+p)];
+ const pages = ['index.html', 'guide/nyuukai.html', ...(await readdir(new URL('basics/',root))).filter(p=>p.endsWith('.html')).map(p=>'basics/'+p), ...(await readdir(new URL('new/',root))).filter(p=>p.endsWith('.html')).map(p=>'new/'+p)];
  for (const path of pages) {
   const html = await readFile(new URL(path,root),'utf8');
   for (const [, value] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)) {
@@ -47,7 +47,7 @@ test('preview serves media byte ranges and Pages subpaths without exposing repos
  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
  t.after(() => new Promise(resolve => server.close(resolve)));
  const base = `http://127.0.0.1:${server.address().port}`;
- for (const path of ['/lr-portal/','/lr-portal/basics/','/lr-portal/basics/tasks.html','/lr-portal/new/index.html','/assets/learning.css']) {
+ for (const path of ['/lr-portal/','/lr-portal/basics/','/lr-portal/basics/tasks.html','/lr-portal/new/index.html','/lr-portal/guide/nyuukai.html','/assets/learning.css']) {
   const response = await fetch(base+path); assert.equal(response.status,200,path); await response.arrayBuffer();
  }
  const response = await fetch(base+'/lr-portal/videos/lr-nippo-taiken.mp4',{headers:{Range:'bytes=0-127'}});
