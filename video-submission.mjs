@@ -6,7 +6,7 @@ export function videoSubmissionItems(items, settings) {
   if (!branches.length) return items;
   const names = branches.join('・');
   return items.flatMap(item => item.id !== 't-2' ? [item] : [
-    {id:'t-2-saitama',title:`【提出】${names}のレッスン動画`,desc:'Googleログイン不要。支部・講師・担当クラスを選んで提出',type:'link',url:SAITAMA_VIDEO_URL},
+    {id:'t-2-saitama',title:`${names}の動画提出`,desc:'Googleログイン不要。支部・講師・担当クラスを選んで提出',type:'link',url:SAITAMA_VIDEO_URL},
     {...item,title:'【提出】その他の支部のレッスン動画',desc:`${names}以外は、これまでの動画提出フォームへ`},
   ]);
 }

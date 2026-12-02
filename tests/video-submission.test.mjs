@@ -14,7 +14,7 @@ test('published setting enables Saitama while disabled or invalid settings prese
 });
 test('published Osaka and Saitama entry uses the live selection portal and leaves every other card unchanged',()=>{
  const before=structuredClone(data),items=videoSubmissionItems(today.items,data.videoSubmission);
- assert.equal(items.find(i=>i.id==='t-2-saitama').title,'【提出】埼玉・大阪・東京・千葉のレッスン動画');
+ assert.equal(items.find(i=>i.id==='t-2-saitama').title,'埼玉・大阪・東京・千葉の動画提出');
  assert.match(items.find(i=>i.id==='t-2-saitama').desc,/Googleログイン不要/);
  assert.equal(items.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
  const legacy=items.find(i=>i.id==='t-2');
@@ -27,10 +27,10 @@ test('published Osaka and Saitama entry uses the live selection portal and leave
 });
 test('Osaka rollback preserves Saitama and independently disabled branches remain on the original form',()=>{
  const saitama=videoSubmissionItems(today.items,{saitamaEnabled:true,osakaEnabled:false});
- assert.equal(saitama.find(i=>i.id==='t-2-saitama').title,'【提出】埼玉のレッスン動画');
+ assert.equal(saitama.find(i=>i.id==='t-2-saitama').title,'埼玉の動画提出');
  assert.match(saitama.find(i=>i.id==='t-2').desc,/埼玉以外/);
  const osaka=videoSubmissionItems(today.items,{saitamaEnabled:false,osakaEnabled:true});
- assert.equal(osaka.find(i=>i.id==='t-2-saitama').title,'【提出】大阪のレッスン動画');
+ assert.equal(osaka.find(i=>i.id==='t-2-saitama').title,'大阪の動画提出');
  assert.match(osaka.find(i=>i.id==='t-2').desc,/大阪以外/);
  for(const osakaEnabled of [false,'true',1,[],{}])assert.strictEqual(videoSubmissionItems(today.items,{osakaEnabled}),today.items);
  assert.strictEqual(videoSubmissionItems(today.items,{saitamaEnabled:false,osakaEnabled:false}),today.items);
@@ -55,11 +55,11 @@ test('Tokyo can be disabled independently and invalid values never enable it',()
  const baseline={saitamaEnabled:true,osakaEnabled:true};
  for(const tokyoEnabled of [false,undefined,'true',1,[],{}]){
   const items=videoSubmissionItems(today.items,{...baseline,tokyoEnabled});
-  assert.equal(items.find(i=>i.id==='t-2-saitama').title,'【提出】埼玉・大阪のレッスン動画');
+  assert.equal(items.find(i=>i.id==='t-2-saitama').title,'埼玉・大阪の動画提出');
   assert.match(items.find(i=>i.id==='t-2').desc,/埼玉・大阪以外/);
  }
  const onlyTokyo=videoSubmissionItems(today.items,{tokyoEnabled:true});
- assert.equal(onlyTokyo.find(i=>i.id==='t-2-saitama').title,'【提出】東京のレッスン動画');
+ assert.equal(onlyTokyo.find(i=>i.id==='t-2-saitama').title,'東京の動画提出');
  assert.equal(onlyTokyo.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
  assert.equal(onlyTokyo.find(i=>i.id==='t-2').url,today.items.find(i=>i.id==='t-2').url);
 });
@@ -72,11 +72,11 @@ test('Chiba rollout and rollback preserve the three active branches and every un
   assert.deepEqual(videoSubmissionItems(today.items,{...baseline,chibaEnabled}),previous);
  }
  const active=videoSubmissionItems(today.items,{...baseline,chibaEnabled:true});
- assert.equal(active.find(i=>i.id==='t-2-saitama').title,'【提出】埼玉・大阪・東京・千葉のレッスン動画');
+ assert.equal(active.find(i=>i.id==='t-2-saitama').title,'埼玉・大阪・東京・千葉の動画提出');
  assert.equal(active.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
  assert.equal(active.find(i=>i.id==='t-2').url,previous.find(i=>i.id==='t-2').url);
  assert.deepEqual(active.filter(i=>!i.id.startsWith('t-2')),previous.filter(i=>!i.id.startsWith('t-2')));
  const only=videoSubmissionItems(today.items,{chibaEnabled:true});
- assert.equal(only.find(i=>i.id==='t-2-saitama').title,'【提出】千葉のレッスン動画');
+ assert.equal(only.find(i=>i.id==='t-2-saitama').title,'千葉の動画提出');
  assert.equal(only.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
 });
