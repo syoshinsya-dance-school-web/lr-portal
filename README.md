@@ -4,11 +4,11 @@
 
 今回の役割はオーナー/最終決定＝富田、PMO/実装＝Codex。認証・権限・本番等の重要な境界は独立監査の対象とし、実装者の確認と区別する。横断規約はAGENTS.mdを参照。
 
-## 埼玉・大阪・東京の動画提出入口
+## 埼玉・大阪・東京・千葉の動画提出入口
 
-`portal-data.json` の `videoSubmission.saitamaEnabled` / `osakaEnabled` / `tokyoEnabled` は **true**。埼玉・大阪・東京の先生を既存の動画提出ページへ案内する。
+`portal-data.json` の `videoSubmission.saitamaEnabled` / `osakaEnabled` / `tokyoEnabled` / `chibaEnabled` は **true**。埼玉・大阪・東京・千葉の先生を既存の動画提出ページへ案内する。
 
-有効な支部だけを「埼玉・大阪・東京のレッスン動画」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内し、「その他の支部のレッスン動画」は元のGoogleフォームを使う。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
+有効な支部だけを「埼玉・大阪・東京・千葉のレッスン動画」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内し、「その他の支部のレッスン動画」は元のGoogleフォームを使う。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
 
 AIが必要な確認を行うコマンド:
 
@@ -26,3 +26,5 @@ AIが必要な確認を行うコマンド:
 デスクトップの「Lrポータル改善案」は台本・動画・要点の納品場所。Codexが納品を確認し、新旧で共通の `videos/` に固定名で掲載する。最終配信はGitHub Pages。生徒向けの固定案内は講師用から分け、共有可能な同じMP4を参照する。公開用と非公開教材の範囲を区別する。
 
 現在地と短い日報は共通スプレッドシート、富田向けの全体図はObsidian、確定コードと仕様はこのrepo。ローカル保存とGitHub反映を区別する。公開は指示された対象だけを反映する。
+
+千葉の案内・切戻しは[千葉の動画提出リンク切替](docs/chiba-video-cutover.md)。
