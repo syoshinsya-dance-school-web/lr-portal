@@ -219,11 +219,40 @@
           "url": "https://syoshinsya-dance-school.hacomono.jp/home"
         },
         {
-          "id": "s-2",
-          "title": "欠席・振替・退会のルール（公式案内）",
-          "desc": "",
+          "id": "s-video-ryokin",
+          "title": "【動画】料金・月謝",
+          "desc": "要点3つと約84秒の説明",
           "type": "link",
-          "url": "https://syoshinsya-dance-school.com/lesson-guide/"
+          "url": "./basics/ryokin.html",
+          "badgeColor": "#0f766e",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-furikae",
+          "title": "【動画】振替",
+          "desc": "要点3つと約67秒の説明",
+          "type": "link",
+          "url": "./basics/furikae.html",
+          "badgeColor": "#1d4ed8",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-kaisu",
+          "title": "【動画】チケット制（フリー会員）",
+          "desc": "要点3つと約84秒の説明",
+          "type": "link",
+          "url": "./basics/kaisu.html",
+          "badgeColor": "#7e22ce",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-taikai",
+          "title": "【動画】退会",
+          "desc": "要点3つと約132秒の説明",
+          "type": "link",
+          "url": "./basics/taikai.html",
+          "badgeColor": "#a16207",
+          "icon": "▶"
         }
       ]
     }
