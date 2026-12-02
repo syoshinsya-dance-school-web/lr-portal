@@ -8,7 +8,7 @@
 
 `portal-data.json` の `videoSubmission.saitamaEnabled` / `osakaEnabled` / `tokyoEnabled` / `chibaEnabled` は **true**。埼玉・大阪・東京・千葉の先生を既存の動画提出ページへ案内する。
 
-有効な支部だけを「埼玉・大阪・東京・千葉のレッスン動画」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内し、「その他の支部のレッスン動画」は元のGoogleフォームを使う。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
+有効な支部だけを「埼玉・大阪・東京・千葉の動画提出」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内し、「その他の支部のレッスン動画」は元のGoogleフォームを使う。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
 
 AIが必要な確認を行うコマンド:
 
