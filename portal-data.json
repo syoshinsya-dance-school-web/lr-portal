@@ -2,7 +2,8 @@
   "videoSubmission": {
     "saitamaEnabled": true,
     "osakaEnabled": true,
-    "tokyoEnabled": true
+    "tokyoEnabled": true,
+    "chibaEnabled": true
   },
   "categories": [
     {
