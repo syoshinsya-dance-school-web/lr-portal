@@ -5,7 +5,8 @@
     "tokyoEnabled": true,
     "chibaEnabled": true,
     "aichiEnabled": true,
-    "kyotoEnabled": true
+    "kyotoEnabled": true,
+    "hyogoEnabled": true
   },
   "categories": [
     {
