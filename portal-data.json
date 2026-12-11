@@ -3,7 +3,8 @@
     "saitamaEnabled": true,
     "osakaEnabled": true,
     "tokyoEnabled": true,
-    "chibaEnabled": true
+    "chibaEnabled": true,
+    "aichiEnabled": true
   },
   "categories": [
     {
