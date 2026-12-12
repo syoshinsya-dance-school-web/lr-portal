@@ -10,7 +10,7 @@ test('the three-category map remains visible with zero or one delivered video', 
  assert.deepEqual(visibleCategories({...catalog,themes:[]}).map(c=>c.title),titles);
  for(const category of catalog.categories) {
   const html=await readFile(new URL(`../basics/${category.id}.html`,import.meta.url),'utf8');
-  assert.equal((html.match(/class="pending-topics"/g)||[]).length,1);
+  assert.equal((html.match(/class="pending-topics"/g)||[]).length,category.preview ? 1 : 0);
   assert.doesNotMatch(html,/pending-card|準備中/);
  }
 });

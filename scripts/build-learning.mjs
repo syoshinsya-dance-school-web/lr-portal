@@ -1,7 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {videoSubmissionItems} from '../video-submission.mjs';
+import {videoSubmissionItems} from '../assets/new-video-submission.mjs';
 const root = new URL('../', import.meta.url);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
@@ -48,7 +48,7 @@ export function withSystemGuide(html, prefix) {
 }
 export async function buildLearning() {
   const catalog = JSON.parse(await readFile(new URL('content/learning-catalog.json',root),'utf8'));
-  const portal = JSON.parse(await readFile(new URL('portal-data.json',root),'utf8'));
+  const portal = JSON.parse(await readFile(new URL('content/new-portal-data.json',root),'utf8'));
   const entries = [
     {title:'Lrの基本',icon:'🎓',href:'../basics/index.html',color:'teal'},
     {title:'レッスン後にやること',icon:'🔥',href:'after-lesson.html',color:'red'},
@@ -57,10 +57,10 @@ export async function buildLearning() {
   ];
   const tiles = entries.map(e => `<a class="category-tile tile-${escape(e.color)}" href="${escape(e.href)}"><span class="tile-icon" aria-hidden="true">${e.icon}</span><span>${escape(e.title)}</span></a>`).join('');
   const top = shellPage('Lr 講師ポータル', [{title:'ポータル'}], null,
-    `<nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav>`);
+    `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav>`);
   await writeFile(new URL('new/index.html',root),top);
   const categories = visibleCategories(catalog);
-  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span></a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
+  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画</small></a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
   await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},'<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>1分23秒</small></button>'+body),'../'));
   for (const category of catalog.categories) {
     const themes = catalog.themes.filter(t => t.category === category.id && t.ready === true);

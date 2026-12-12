@@ -7,25 +7,34 @@
       "groups": [
         "最初だけやること"
       ],
-      "preview": "動画の撮り方・提出／課題曲の提出／最初だけやること（LINE WORKS初期設定・新入会生徒の招待）",
+      "preview": "課題曲の提出／最初だけやること（LINE WORKS初期設定・新入会生徒の招待）",
       "color": "teal"
     },
     {
       "id": "lesson",
       "title": "レッスン",
       "icon": "🎵",
-      "preview": "レッスンの進め方／振り落としの時間／感動マニュアル／人気の先生になれるBOOK",
+      "preview": "感動マニュアル／人気の先生になれるBOOK",
       "color": "purple"
     },
     {
       "id": "student",
       "title": "生徒に聞かれるし間違えてはいけないこと",
       "icon": "💬",
-      "preview": "料金・月謝／振替チケット／回数制／退会",
+      "preview": "",
       "color": "blue"
     }
   ],
   "themes": [
+    {
+      "id": "checkin",
+      "category": "tasks",
+      "title": "チェックインのやり方",
+      "duration": "56秒",
+      "video": "../videos/lr-checkin.mp4",
+      "poster": "../assets/lr-checkin.png",
+      "ready": true
+    },
     {
       "id": "nippo-taiken",
       "category": "tasks",
@@ -33,6 +42,60 @@
       "duration": "58秒",
       "video": "../videos/lr-nippo-taiken.mp4",
       "poster": "../assets/lr-nippo-taiken.png",
+      "ready": true
+    },
+    {
+      "id": "doga-teishutsu",
+      "category": "tasks",
+      "title": "動画提出の決まり",
+      "duration": "97秒",
+      "video": "../videos/lr-doga-teishutsu.mp4",
+      "poster": "../assets/lr-doga-teishutsu.png",
+      "ready": true
+    },
+    {
+      "id": "lesson-mae",
+      "category": "lesson",
+      "title": "レッスン前の決まり",
+      "duration": "65秒",
+      "video": "../videos/lr-lesson-mae.mp4",
+      "poster": "../assets/lr-lesson-mae.png",
+      "ready": true
+    },
+    {
+      "id": "lesson-tojitsu",
+      "category": "lesson",
+      "title": "レッスン当日の決まり",
+      "duration": "83秒",
+      "video": "../videos/lr-lesson-tojitsu.mp4",
+      "poster": "../assets/lr-lesson-tojitsu.png",
+      "ready": true
+    },
+    {
+      "id": "lesson-flow",
+      "category": "lesson",
+      "title": "全体の流れ",
+      "duration": "103秒",
+      "video": "../videos/lr-lesson-flow.mp4",
+      "poster": "../assets/lr-lesson-flow.png",
+      "ready": true
+    },
+    {
+      "id": "lesson-naiyo1",
+      "category": "lesson",
+      "title": "各パートの教え方①",
+      "duration": "91秒",
+      "video": "../videos/lr-lesson-naiyo1.mp4",
+      "poster": "../assets/lr-lesson-naiyo1.png",
+      "ready": true
+    },
+    {
+      "id": "lesson-naiyo2",
+      "category": "lesson",
+      "title": "各パートの教え方②",
+      "duration": "145秒",
+      "video": "../videos/lr-lesson-naiyo2.mp4",
+      "poster": "../assets/lr-lesson-naiyo2.png",
       "ready": true
     },
     {
@@ -45,12 +108,39 @@
       "ready": true
     },
     {
-      "id": "checkin",
-      "category": "tasks",
-      "title": "チェックインのやり方",
-      "duration": "56秒",
-      "video": "../videos/lr-checkin.mp4",
-      "poster": "../assets/lr-checkin.png",
+      "id": "ryokin",
+      "category": "student",
+      "title": "料金・月謝",
+      "duration": "84秒",
+      "video": "../videos/lr-ryokin.mp4",
+      "poster": "../assets/lr-ryokin.png",
+      "ready": true
+    },
+    {
+      "id": "furikae",
+      "category": "student",
+      "title": "振替",
+      "duration": "67秒",
+      "video": "../videos/lr-furikae.mp4",
+      "poster": "../assets/lr-furikae.png",
+      "ready": true
+    },
+    {
+      "id": "kaisu",
+      "category": "student",
+      "title": "チケット制（フリー会員）",
+      "duration": "84秒",
+      "video": "../videos/lr-kaisu.mp4",
+      "poster": "../assets/lr-kaisu.png",
+      "ready": true
+    },
+    {
+      "id": "taikai",
+      "category": "student",
+      "title": "退会",
+      "duration": "132秒",
+      "video": "../videos/lr-taikai.mp4",
+      "poster": "../assets/lr-taikai.png",
       "ready": true
     }
   ]

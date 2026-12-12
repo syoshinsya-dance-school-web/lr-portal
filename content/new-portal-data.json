@@ -1,0 +1,267 @@
+{
+  "videoSubmission": {
+    "saitamaEnabled": true,
+    "osakaEnabled": true,
+    "tokyoEnabled": true,
+    "chibaEnabled": true
+  },
+  "categories": [
+    {
+      "id": "today",
+      "label": "レッスン後にやること",
+      "icon": "🔥",
+      "color": "red",
+      "items": [
+        {
+          "id": "t-1",
+          "title": "【出欠】チェックイン-hacomono",
+          "desc": "レッスン前に必ず出席を取る",
+          "type": "link",
+          "url": "https://syoshinsya-dance-school-admin.hacomono.jp/next/#/operation/auth/",
+          "badgeColor": "#0f766e",
+          "icon": "✓"
+        },
+        {
+          "id": "t-checkin-video",
+          "title": "【動画】チェックインのやり方",
+          "desc": "来た生徒の出欠確認を56秒で確認",
+          "type": "link",
+          "url": "./basics/checkin.html",
+          "badgeColor": "#1d4ed8",
+          "icon": "▶"
+        },
+        {
+          "id": "t-2",
+          "title": "【提出】レッスン後の動画送信",
+          "desc": "レッスンから3日以内に動画を送る",
+          "type": "form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeeATcD2_ltD0Dqba1yvxEshA8hjjGgeuIaPcn7XDPzonHy4w/viewform?pli=1"
+        },
+        {
+          "id": "t-3-video",
+          "title": "【動画】体験があった日の日報",
+          "desc": "58秒の説明と日報の出し方",
+          "type": "link",
+          "url": "./basics/nippo-taiken.html",
+          "badgeColor": "#7e22ce",
+          "icon": "▶"
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "label": "ルール・マニュアル関連",
+      "icon": "📘",
+      "color": "blue",
+      "items": [
+        {
+          "id": "m-1",
+          "title": "Lr運営マニュアル",
+          "desc": "スクールの基本ルール・困ったときはここ",
+          "type": "drive",
+          "url": "https://drive.google.com/open?id=1pWP67mur_c7IYYv6TcVAzLRF52iUlnHb&usp=drive_fs"
+        },
+        {
+          "id": "m-2",
+          "title": "人気の先生になれるBOOK",
+          "desc": "生徒が辞めないクラス作りの秘訣",
+          "type": "drive",
+          "url": "https://drive.google.com/file/d/1Ns9sPV2UjIj3MKg336qwC31EJdzjhLA2/view?usp=sharing"
+        },
+        {
+          "id": "m-taiken-taio-video",
+          "title": "【動画】体験者への対応",
+          "desc": "迎える・レッスン中・終わったあとを1分20秒で確認",
+          "type": "link",
+          "url": "./basics/taiken-taio.html"
+        },
+        {
+          "id": "m-3",
+          "title": "講師向けFAQ",
+          "desc": "よくある質問はこちら",
+          "type": "internal",
+          "url": "https://syoshinsya-dance-school-web.github.io/lr-faq/"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "レッスン動画",
+      "icon": "🎬",
+      "color": "teal",
+      "items": [
+        {
+          "id": "v-1",
+          "title": "ストレッチ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1ZdcKd-QMjQqXMDeG9EYevR3lhrhTkPNZ/view?usp=drive_link"
+        },
+        {
+          "id": "v-9",
+          "title": "SAYAKA先生ストレッチ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1GyzwteZuP04x6J9nZVqolmgdKKvsnFtC/view?usp=sharing"
+        },
+        {
+          "id": "v-2",
+          "title": "レベル1筋トレ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1TmiDOoQ2CUN4JZAbLs62FHBOzKvuuCsY/view?usp=drive_link"
+        },
+        {
+          "id": "v-3",
+          "title": "レベル2筋トレ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1ShYhjOttHH6KEygSuZdjFue_nFvn84tg/view?usp=drive_link"
+        },
+        {
+          "id": "v-4",
+          "title": "レベル3筋トレ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1FAyh2EAxMwOweKjxxwiexvG22sAqds2p/view?usp=drive_link"
+        },
+        {
+          "id": "v-5",
+          "title": "アイソレーション例１",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1GDGio8SuOy911HuSKcWpd5PUHAkfS-LR/view?usp=drive_link"
+        },
+        {
+          "id": "v-6",
+          "title": "リズムトレーニング例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1BwUaLrrgbIVd9W-lbkK4922m-wOAHkay/view?usp=drive_link"
+        },
+        {
+          "id": "v-7",
+          "title": "レッスン見本例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1tBACoKJ-iGwiURdLyuel8YPiLgFoccU1/view?usp=sharing"
+        },
+        {
+          "id": "v-10",
+          "title": "Lrレッスン 右上の先生とは",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1M3OehaZkkGgt8addRe2K27fJFkw-qssw/view?usp=drive_link"
+        },
+        {
+          "id": "v-11",
+          "title": "MAHO先生ストレッチ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1aIZcOOgsK2Jucrgy2-p6F9wqEGzsdfwc/view?usp=drive_link"
+        },
+        {
+          "id": "v-12",
+          "title": "Tomoka先生ストレッチ例",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/11OKKnuUKA6Kwp82YX-sOsYts8rnZWhtk/view?usp=drive_link"
+        },
+        {
+          "id": "v-8",
+          "title": "Lrレッスン 右腕を作った先にはこんなクラスになる例１",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1LiUFiWuk_wNzKgVMGcYjxlN0qAU62a-g/view?usp=sharing"
+        },
+        {
+          "id": "v-13",
+          "title": "Akcco先生ちょーちょー初心者K-POPクラス",
+          "desc": "",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/10-6fYO_jVqy6JPlC-d11ncGYy55MP2oj/view?usp=drivesdk"
+        }
+      ]
+    },
+    {
+      "id": "apply",
+      "label": "申請関係",
+      "icon": "📝",
+      "color": "amber",
+      "items": [
+        {
+          "id": "a-1",
+          "title": "【報告】課題曲が決まったら",
+          "desc": "",
+          "type": "link",
+          "url": "https://script.google.com/macros/s/AKfycbwoNgyM7rSzgebq0ULzHf6rW8Z4kX6fN9Sy2P_6YQOk8VlxmBc-Ovw4OqvmeLpKuOOq/exec?app=kadai"
+        },
+        {
+          "id": "a-2",
+          "title": "【枠】体験・振替のオープン／クローズ",
+          "desc": "",
+          "type": "link",
+          "url": "https://script.google.com/macros/s/AKfycbwoNgyM7rSzgebq0ULzHf6rW8Z4kX6fN9Sy2P_6YQOk8VlxmBc-Ovw4OqvmeLpKuOOq/exec"
+        },
+        {
+          "id": "a-3",
+          "title": "【お金】交通費の申請",
+          "desc": "代行・見学など",
+          "type": "form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfcSNIvJ-2wI7L7uZo6u-hV1oINxi-Q-sFFne9ZUC6IyRcZlg/viewform?usp=header"
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "label": "生徒から質問されたら？",
+      "icon": "💬",
+      "color": "coral",
+      "items": [
+        {
+          "id": "s-1",
+          "title": "生徒用マイページ（ログイン画面）",
+          "desc": "",
+          "type": "link",
+          "url": "https://syoshinsya-dance-school.hacomono.jp/home"
+        },
+        {
+          "id": "s-video-ryokin",
+          "title": "【動画】料金・月謝",
+          "desc": "要点3つと約84秒の説明",
+          "type": "link",
+          "url": "./basics/ryokin.html",
+          "badgeColor": "#0f766e",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-furikae",
+          "title": "【動画】振替",
+          "desc": "要点3つと約67秒の説明",
+          "type": "link",
+          "url": "./basics/furikae.html",
+          "badgeColor": "#1d4ed8",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-kaisu",
+          "title": "【動画】チケット制（フリー会員）",
+          "desc": "要点3つと約84秒の説明",
+          "type": "link",
+          "url": "./basics/kaisu.html",
+          "badgeColor": "#7e22ce",
+          "icon": "▶"
+        },
+        {
+          "id": "s-video-taikai",
+          "title": "【動画】退会",
+          "desc": "要点3つと約132秒の説明",
+          "type": "link",
+          "url": "./basics/taikai.html",
+          "badgeColor": "#a16207",
+          "icon": "▶"
+        }
+      ]
+    }
+  ]
+}

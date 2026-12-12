@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {shellPage} from './build-learning.mjs';
 
 export async function prepareLegacyRelease(out) {
+ throw Error('2026-12-12方針：旧への追加配備は停止。新ポータルはローカルで確認し、公開範囲を別途承認する。');
  const source=fileURLToPath(new URL('../',import.meta.url));
  const destination=resolve(out);
  if(destination===resolve(source)) throw Error('Use a separate release worktree');
