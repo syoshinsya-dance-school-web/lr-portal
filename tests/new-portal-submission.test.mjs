@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {videoSubmissionItems,SAITAMA_VIDEO_URL} from '../assets/new-video-submission.mjs';
+test('new portal matches the current single production video submission entry',async()=>{
+ const root=new URL('../',import.meta.url);
+ const data=JSON.parse(await readFile(new URL('content/new-portal-data.json',root),'utf8'));
+ const source=data.categories.find(c=>c.id==='today').items;
+ const items=videoSubmissionItems(source,data.videoSubmission);
+ const submitted=items.filter(i=>i.id.startsWith('t-2'));
+ assert.equal(submitted.length,1);
+ assert.equal(submitted[0].title,'【提出】レッスン動画');
+ assert.equal(submitted[0].url,SAITAMA_VIDEO_URL);
+ assert.deepEqual(items.filter(i=>!i.id.startsWith('t-2')),source.filter(i=>i.id!=='t-2'));
+ const html=await readFile(new URL('new/after-lesson.html',root),'utf8');
+ assert.equal((html.match(/【提出】レッスン動画/g)||[]).length,1);
+ assert.ok(html.includes(`href="${SAITAMA_VIDEO_URL}"`));
+ assert.doesNotMatch(html,/その他の支部|docs.google.com\/forms/);
+ const detail=await readFile(new URL('basics/doga-teishutsu.html',root),'utf8');
+ assert.ok(detail.includes(`href="${SAITAMA_VIDEO_URL}"`));
+});

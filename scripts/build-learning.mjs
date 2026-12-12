@@ -20,8 +20,9 @@ export function shellPage(title, crumbs, parent, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)} | Lr</title>
   <link rel="stylesheet" href="../assets/learning.css">
+  <link rel="stylesheet" href="../assets/new-theme.css">
 </head>
-<body>
+<body class="new-portal">
   <header><div><p>Lr · 講師向け</p><h1>${escape(title)}</h1></div></header>
   <main>
     ${breadcrumbs(crumbs)}
@@ -73,7 +74,7 @@ export async function buildLearning() {
     const source = portal.categories.find(c => c.id === categoryId);
     const items = videoSubmissionItems(source.items,portal.videoSubmission)
       .filter(item => item.id !== 't-3'); // Old instructions stay on the old portal only.
-    const list = items.map(item => `<a class="route-tile" href="${item.id === 't-1' ? escape(item.url) : item.url.startsWith('./basics/') ? '../'+item.url.slice(2) : `action-${escape(item.id)}.html`}">${item.icon ? `<span class="route-icon" style="background:${escape(item.badgeColor)}" aria-hidden="true">${escape(item.icon)}</span>` : ''}<span>${escape(item.title)}</span></a>`).join('');
+    const list = items.map(item => ({...item,icon:item.id === 't-2-saitama' ? '↑' : item.icon})).map(item => `<a class="route-tile" href="${['t-1','t-2-saitama'].includes(item.id) ? escape(item.url) : item.url.startsWith('./basics/') ? '../'+item.url.slice(2) : `action-${escape(item.id)}.html`}">${item.icon ? `<span class="route-icon" style="background:${escape(item.badgeColor)}" aria-hidden="true">${escape(item.icon)}</span>` : ''}<span>${escape(item.title)}</span></a>`).join('');
     await writeFile(new URL(`new/${id}.html`,root),shellPage(title,[{title:'ポータル',href:'index.html'},{title}],{title:'ポータル',href:'index.html'},`<nav class="tile-grid" aria-label="${title}の操作">${list}</nav>`));
     for (const item of items.filter(i => !i.url.startsWith('./basics/'))) {
       const action = `<p class="lead">${escape(item.desc || '')}</p><a class="action" href="${escape(item.url)}">${escape(item.title)}を開く →</a><a class="back bottom-back" href="${id}.html">← ${title}へ</a>`;
