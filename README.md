@@ -8,7 +8,7 @@
 
 `portal-data.json` の `videoSubmission.saitamaEnabled` / `osakaEnabled` / `tokyoEnabled` / `chibaEnabled` / `aichiEnabled` / `kyotoEnabled` / `hyogoEnabled` / `fukuokaEnabled` は **true**。埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡の先生を既存の動画提出ページへ案内する。
 
-有効な支部だけを「埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡の動画提出」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内し、「その他の支部のレッスン動画」は元のGoogleフォームを使う。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
+有効な支部だけを「埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡の動画提出」（本番Worker `/teacher` を別タブで開く、Googleログイン不要）へ案内する。全8支部が有効な現在は、旧フォームの「その他の支部のレッスン動画」ボタンを表示しない。支部flagを切り戻して一部支部が無効になった場合は、元のGoogleフォーム案内を再表示する。dev/ステージングのURLを講師へ出さない。queryやlocalStorageからの切替は設けない。
 
 AIが必要な確認を行うコマンド:
 
@@ -36,3 +36,5 @@ AIが必要な確認を行うコマンド:
 兵庫の開通確認と切戻しは[兵庫の動画提出リンク切替](docs/hyogo-video-cutover.md)。
 
 福岡の開通確認と切戻しは[福岡の動画提出リンク切替](docs/fukuoka-video-cutover.md)。
+
+2026-12-12：全8支部開通後のオーナー指示で旧投稿ボタンを外し、新受付のアイコンを目立つ赤（`#dc2626`）へ変更。提出先と他カードは維持する。
