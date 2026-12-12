@@ -21,11 +21,8 @@ test('published enabled branches use the live selection portal and leave every o
  assert.equal(items.find(i=>i.id==='t-2-saitama').title,'埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡の動画提出');
  assert.match(items.find(i=>i.id==='t-2-saitama').desc,/Googleログイン不要/);
  assert.equal(items.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
- const legacy=items.find(i=>i.id==='t-2');
- assert.equal(legacy.title,'【提出】その他の支部のレッスン動画');
- assert.match(legacy.desc,/埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡以外/);
- assert.equal(legacy.url,today.items.find(i=>i.id==='t-2').url);
- assert.equal(legacy.type,'form');
+ assert.equal(items.some(i=>i.id==='t-2'),false);
+ assert.deepEqual(items.filter(i=>i.id!=='t-2-saitama'),today.items.filter(i=>i.id!=='t-2'));
  for(const category of data.categories.filter(c=>c.id!=='today'))assert.deepEqual(videoSubmissionItems(category.items,data.videoSubmission),category.items);
  assert.deepEqual(data,before);
 });
@@ -156,8 +153,8 @@ test('Fukuoka rollout and rollback preserve all seven branches and unrelated car
  const active=videoSubmissionItems(today.items,{...baseline,fukuokaEnabled:true});
  assert.equal(active.find(i=>i.id==='t-2-saitama').title,'埼玉・大阪・東京・千葉・愛知・京都・兵庫・福岡の動画提出');
  assert.equal(active.find(i=>i.id==='t-2-saitama').url,SAITAMA_VIDEO_URL);
- assert.equal(active.find(i=>i.id==='t-2').url,previous.find(i=>i.id==='t-2').url);
- assert.equal(active.find(i=>i.id==='t-2').type,'form');
+ assert.equal(active.some(i=>i.id==='t-2'),false);
+ assert.equal(previous.find(i=>i.id==='t-2').type,'form');
  assert.deepEqual(active.filter(i=>!i.id.startsWith('t-2')),previous.filter(i=>!i.id.startsWith('t-2')));
  for(const category of data.categories.filter(c=>c.id!=='today'))assert.deepEqual(videoSubmissionItems(category.items,{...baseline,fukuokaEnabled:true}),category.items);
  const only=videoSubmissionItems(today.items,{fukuokaEnabled:true});
