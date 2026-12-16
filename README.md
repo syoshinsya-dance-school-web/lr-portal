@@ -30,3 +30,9 @@ AIが必要な確認を行うコマンド:
 ## 2026-12-12以降の制作対象
 
 旧への追加掲載は停止。新ポータルをローカルで制作・確認し、育成担当の説明とともに導入する。新プレビューは `http://127.0.0.1:8794/lr-portal/new/index.html`。新の実行先は `content/new-portal-data.json`。旧用配備スクリプトは誤公開防止のため停止。公開・pushは別途承認後。
+
+## 社長確認用の新ポータル全体（2026-12-16）
+
+https://syoshinsya-dance-school-web.github.io/lr-portal/review/president-20261216/
+
+トップから動画18本、FAQ35件、実行・申請先、マニュアルを確認できる固定プレビュー。公開記録は [社長確認用プレビュー](docs/president-preview-2026-12-16.md)。旧の本番ルートは変更せず、正式切替は未実施。
