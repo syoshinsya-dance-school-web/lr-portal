@@ -47,9 +47,10 @@ test('preview serves media byte ranges and Pages subpaths without exposing repos
  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
  t.after(() => new Promise(resolve => server.close(resolve)));
  const base = `http://127.0.0.1:${server.address().port}`;
- for (const path of ['/lr-portal/','/lr-portal/basics/','/lr-portal/basics/tasks.html','/lr-portal/new/index.html','/lr-portal/guide/nyuukai.html','/assets/learning.css']) {
+ for (const path of ['/lr-portal/','/lr-portal/basics/','/lr-portal/basics/tasks.html','/lr-portal/new/index.html','/lr-portal/guide/nyuukai.html','/assets/learning.css','/lr-faq/','/lr-faq/faq-data.json','/lr-faq/faq-refresh.css']) {
   const response = await fetch(base+path); assert.equal(response.status,200,path); await response.arrayBuffer();
  }
+ const faqEntry=await (await fetch(base+'/lr-portal/new/faq.html')).text();assert.ok(faqEntry.includes('href="/lr-faq/#category=kyukai&amp;question=3-3"'));
  const response = await fetch(base+'/lr-portal/videos/lr-nippo-taiken.mp4',{headers:{Range:'bytes=0-127'}});
  assert.equal(response.status,206);
  assert.equal(response.headers.get('content-type'),'video/mp4');
@@ -60,7 +61,7 @@ test('preview serves media byte ranges and Pages subpaths without exposing repos
  assert.deepEqual(Buffer.from(await first.arrayBuffer()),expected);
  const invalid = await fetch(base+'/videos/lr-nippo-taiken.mp4',{headers:{Range:'bytes=999999999-'}});
  assert.equal(invalid.status,416);
- for (const path of ['/AGENTS.md','/.git/config','/docs/osaka-video-cutover.md','/assets/../../README.md','/assets/%2e%2e%2fREADME.md','/%ZZ']) {
+ for (const path of ['/lr-faq/README.md','/lr-faq/.git/config','/lr-faq/docs/content-baseline.md','/AGENTS.md','/.git/config','/docs/osaka-video-cutover.md','/assets/../../README.md','/assets/%2e%2e%2fREADME.md','/%ZZ']) {
   const response = await fetch(base+path); assert.equal(response.status,404,path); await response.arrayBuffer();
  }
  assert.equal(sitePath('/assets/../README.md'),null);

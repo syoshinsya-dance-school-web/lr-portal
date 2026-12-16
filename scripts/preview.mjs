@@ -18,13 +18,21 @@ export function sitePath(pathname) {
 }
 export function createPreviewServer() {
  return createServer(async (req, res) => {
-  const file = sitePath(new URL(req.url, 'http://127.0.0.1').pathname);
+  const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
+  // Local-only review of the separate FAQ checkout; never serve arbitrary sibling files.
+  const faqFiles={'/lr-faq/':'index.html','/lr-faq/index.html':'index.html','/lr-faq/faq-data.json':'faq-data.json','/lr-faq/faq-refresh.css':'faq-refresh.css'};
+  const faqFile=Object.hasOwn(faqFiles,pathname) ? faqFiles[pathname] : null;
+  const file = faqFile ? fileURLToPath(new URL('../../lr-faq/'+faqFile,import.meta.url)) : sitePath(pathname);
   if (!file || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end(); return; }
   try {
     const info = await stat(file);
     if (!info.isFile()) { res.writeHead(404); res.end(); return; }
     const headers = {'content-type':mime[extname(file)],'cache-control':'no-store','accept-ranges':'bytes'};
-    if (extname(file) === '.json' && enabled) {
+    if (pathname === '/lr-portal/new/faq.html' || pathname === '/new/faq.html') {
+      const body=Buffer.from((await readFile(file,'utf8')).replaceAll('https://syoshinsya-dance-school-web.github.io/lr-faq/','/lr-faq/'));
+      res.writeHead(200,{...headers,'content-length':body.length});res.end(req.method==='HEAD'?undefined:body);return;
+    }
+    if (!faqFile && extname(file) === '.json' && enabled) {
       const data = JSON.parse(await readFile(file, 'utf8'));
       data.videoSubmission = {...data.videoSubmission, saitamaEnabled:true};
       const body = Buffer.from(JSON.stringify(data));
