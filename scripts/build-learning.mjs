@@ -72,7 +72,7 @@ export async function buildLearning() {
   ];
   const tiles = entries.map(e => `<a class="category-tile tile-${escape(e.color)}" href="${escape(e.href)}"><span class="tile-icon" aria-hidden="true">${e.icon}</span><span>${escape(e.title)}</span>${e.subtitle ? `<small>${escape(e.subtitle)}</small>` : ''}</a>`).join('');
   const top = shellPage('Lr 講師ポータル', [{title:'ポータル'}], null,
-    `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav><a class="back bottom-back" href="manuals.html">📘 マニュアル・資料を開く →</a>`);
+    `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav><section class="resource-section" aria-label="補助資料"><a class="resource-card" href="manuals.html"><span class="resource-icon" aria-hidden="true">📘</span><span class="resource-copy"><strong>マニュアル・資料</strong><small>元のマニュアルやPDFを確認する</small></span><span class="resource-arrow" aria-hidden="true">›</span></a></section>`);
   await writeFile(new URL('new/index.html',root),top);
   const manualCategory=portal.categories.find(c=>c.id==='manual');
   const manuals=manualCategory.items.filter(item=>['m-1','m-2'].includes(item.id));
