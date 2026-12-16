@@ -33,8 +33,16 @@ test('daily actions reuse real execution destinations and disclose the group-spe
  assert.ok((await read('basics/kadaikyoku.html')).includes(kadai.replaceAll('&','&amp;')));
  for(const id of ['lineworks-setup','lineworks-invite']){const page=await read('basics/'+id+'.html');assert.match(page,/操作する場所：LINE WORKSアプリ/);assert.doesNotMatch(page,/href="#"|lineworks:\/\//);}
 });
-test('all 54 proposed headings are marked for review and preserve their original points',async()=>{
+test('51 proposed headings plus the video-only system guide are marked for review and preserve their original points',async()=>{
  const entries=JSON.parse(await read('content/heading-proposals.json'));assert.equal(entries.length,18);
- for(const entry of entries){assert.equal(entry.headings.length,3);assert.equal(entry.originalPoints.length,3);assert.equal(entry.status,'review');assert.ok(await read(entry.source));}
- const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,54);assert.match(html,/未適用/);
+ for(const entry of entries){assert.equal(entry.headings.length,entry.id==='system-guide'?0:3);assert.equal(entry.originalPoints.length,entry.id==='system-guide'?0:3);assert.equal(entry.status,entry.id==='system-guide'?'video_only':'review');assert.ok(await read(entry.source));}
+ const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,51);assert.match(html,/未適用/);
+});
+test('review corrections match the current invitation UI and keep withdrawal decisions with the office',async()=>{
+ const invite=await read('basics/lineworks-invite.html');assert.match(invite,/グループ名をタップ→「招待」→メンバー選択の「外部」タブ/);assert.doesNotMatch(invite,/右上「三」|外部メンバーを招待/);
+ const withdrawal=await read('basics/taikai.html');assert.match(withdrawal,/講師は未払いを確認できない/);assert.match(withdrawal,/自分で退会可否を判断せず、確認は事務局へ案内/);
+ const proposals=JSON.parse(await read('content/heading-proposals.json'));
+ const system=proposals.find(p=>p.id==='system-guide');assert.equal(system.status,'video_only');assert.equal(system.headings.length,0);assert.equal(system.originalPoints.length,0);
+ const last=proposals.find(p=>p.id==='taikai');assert.equal(last.headings[2],'休会制度なし。未払いの確認は事務局へ');
+ const review=await read('new/headings-review.html');assert.doesNotMatch(review,/お支払いいただきます|担当講師にご確認ください/);
 });
