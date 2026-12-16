@@ -23,7 +23,7 @@ export function shellPage(title, crumbs, parent, body) {
   <link rel="stylesheet" href="../assets/new-theme.css">
 </head>
 <body class="new-portal">
-  <header><div><p>Lr · 講師向け</p><h1>${escape(title)}</h1></div></header>
+  <header><div class="portal-brand"><div class="portal-brand-title"><p>Lr · 講師向け</p><h1>${escape(title)}</h1></div><img class="portal-logo" src="../assets/lr-logo.png" alt="ダンススクールLr" width="352" height="355"></div></header>
   <main>
     ${breadcrumbs(crumbs)}
     ${parent ? `<a class="back" href="${escape(parent.href)}">← ${escape(parent.title)}へ</a>` : ''}

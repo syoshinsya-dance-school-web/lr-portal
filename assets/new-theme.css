@@ -58,3 +58,8 @@
 @media(hover:hover){.new-portal .category-tile:hover,.new-portal .theme-tile:hover,.new-portal .route-tile:hover{transform:translateY(-3px)}.new-portal .action:hover{background:#f9e84e}}
 @media(max-width:359px){.new-portal main{padding-left:14px;padding-right:14px}.new-portal .tile-grid{gap:12px}.new-portal .theme-tile{gap:10px;padding:12px}.new-portal .theme-tile img{width:96px}.new-portal .category-tile{padding:16px 10px;font-size:15px}.new-portal .point-heading{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.new-portal *{transition:none!important;scroll-behavior:auto!important}}
+
+.new-portal .portal-brand{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.new-portal .portal-brand-title{min-width:0}
+.new-portal .portal-logo{display:block;flex:0 0 auto;width:96px;height:auto;object-fit:contain}
+@media(max-width:480px){.new-portal .portal-brand{gap:14px}.new-portal .portal-logo{width:72px}.new-portal .portal-brand h1{font-size:23px;overflow-wrap:anywhere}}
