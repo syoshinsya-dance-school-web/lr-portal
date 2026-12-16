@@ -13,3 +13,5 @@ https://syoshinsya-dance-school-web.github.io/lr-portal/review/president-2026121
 実行ボタンは既存の業務URLに進む。検証では実提出していない。Driveは既存共有権限のまま。
 
 GitHub Pagesの一般公開URL。noindexは検索抑制であり閲覧制限ではない。今回は社長確認用の仮公開までで、正式切替は未実施。
+
+旧FAQ単体プレビューURLの転送はlr-faq側の公開コミットd68bb8d31dd51a679cd75b0952ff4ea3ac61586c。旧入口index.htmlとmanuals.htmlだけ変更し、本番FAQやデータは不変。旧入口の質問ハッシュは新プレビュー内faq/へ引き継ぐ。
