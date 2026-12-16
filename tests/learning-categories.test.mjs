@@ -5,7 +5,7 @@ import {visibleCategories} from '../scripts/build-learning.mjs';
 
 test('the three-category map remains visible with zero or one delivered video', async () => {
  const catalog = JSON.parse(await readFile(new URL('../content/learning-catalog.json',import.meta.url),'utf8'));
- const titles=['日々やること','レッスン','生徒に聞かれるし間違えてはいけないこと'];
+ const titles=['日々やること','レッスン','生徒に聞かれたら'];
  assert.deepEqual(visibleCategories(catalog).map(c=>c.title),titles);
  assert.deepEqual(visibleCategories({...catalog,themes:[]}).map(c=>c.title),titles);
  for(const category of catalog.categories) {

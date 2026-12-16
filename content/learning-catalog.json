@@ -5,36 +5,32 @@
       "title": "日々やること",
       "icon": "✅",
       "groups": [
-        "最初だけやること"
+        {
+          "id": "initial",
+          "title": "初期設定・新しい生徒の招待",
+          "description": "担当を始めるとき・新しい生徒が入会したときに確認"
+        }
       ],
-      "preview": "課題曲の提出／最初だけやること（LINE WORKS初期設定・新入会生徒の招待）",
+      "preview": "",
       "color": "teal"
     },
     {
       "id": "lesson",
       "title": "レッスン",
       "icon": "🎵",
-      "preview": "感動マニュアル／人気の先生になれるBOOK",
+      "preview": "",
       "color": "purple"
     },
     {
       "id": "student",
-      "title": "生徒に聞かれるし間違えてはいけないこと",
+      "title": "生徒に聞かれたら",
       "icon": "💬",
       "preview": "",
-      "color": "blue"
+      "color": "blue",
+      "description": "料金・振替・チケット・退会"
     }
   ],
   "themes": [
-    {
-      "id": "checkin",
-      "category": "tasks",
-      "title": "チェックインのやり方",
-      "duration": "56秒",
-      "video": "../videos/lr-checkin.mp4",
-      "poster": "../assets/lr-checkin.png",
-      "ready": true
-    },
     {
       "id": "nippo-taiken",
       "category": "tasks",
@@ -45,6 +41,15 @@
       "ready": true
     },
     {
+      "id": "checkin",
+      "category": "tasks",
+      "title": "チェックインのやり方",
+      "duration": "56秒",
+      "video": "../videos/lr-checkin.mp4",
+      "poster": "../assets/lr-checkin.png",
+      "ready": true
+    },
+    {
       "id": "doga-teishutsu",
       "category": "tasks",
       "title": "動画提出の決まり",
@@ -52,6 +57,35 @@
       "video": "../videos/lr-doga-teishutsu.mp4",
       "poster": "../assets/lr-doga-teishutsu.png",
       "ready": true
+    },
+    {
+      "id": "kadaikyoku",
+      "category": "tasks",
+      "title": "課題曲提出",
+      "duration": "117秒",
+      "video": "../videos/lr-kadaikyoku.mp4",
+      "poster": "../assets/lr-kadaikyoku.png",
+      "ready": true
+    },
+    {
+      "id": "lineworks-setup",
+      "category": "tasks",
+      "title": "LINE WORKS設定",
+      "duration": "93秒",
+      "video": "../videos/lr-lineworks-setup.mp4",
+      "poster": "../assets/lr-lineworks-setup.png",
+      "ready": true,
+      "group": "initial"
+    },
+    {
+      "id": "lineworks-invite",
+      "category": "tasks",
+      "title": "新しい生徒をLINE WORKSへ招待",
+      "duration": "93秒",
+      "video": "../videos/lr-lineworks-invite.mp4",
+      "poster": "../assets/lr-lineworks-invite.png",
+      "ready": true,
+      "group": "initial"
     },
     {
       "id": "lesson-mae",
@@ -96,6 +130,15 @@
       "duration": "145秒",
       "video": "../videos/lr-lesson-naiyo2.mp4",
       "poster": "../assets/lr-lesson-naiyo2.png",
+      "ready": true
+    },
+    {
+      "id": "furiotoshi",
+      "category": "lesson",
+      "title": "振り落とし",
+      "duration": "134秒",
+      "video": "../videos/lr-furiotoshi.mp4",
+      "poster": "../assets/lr-furiotoshi.png",
       "ready": true
     },
     {

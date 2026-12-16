@@ -34,3 +34,9 @@
 最新origin/mainを基点に別worktreeを作り、`node scripts/prepare-legacy-release.mjs <worktree>` で旧のindex/data、共有素材、3つの動画詳細、確定仕様/技術資料をコピーする。詳細の戻る/パンくずは旧トップにそろえる。新の `new/` とカテゴリ一覧/カテゴリページは配備対象外。ローカル新旧での共有素材は変えない。東京支部を含む最新の提出設定・コード・検査を保持する。
 
 新ポータルは別のローカル試作として継続し、本番トップへの切替は別途判断する。公開前にはorigin/mainの進行、コピー対象、テスト、リンクと動画の範囲要求を確認する。
+
+## 全18本版（2026-12-16）
+
+`node scripts/build-learning.mjs` と `node scripts/build-heading-review.mjs` で新の本画面と見出し確認ページを生成する。確認資料は `/new/headings-review.html`。見出し案は確認資料だけに表示し、本画面の要点原文は維持する。旧への配備は停止したまま。
+
+全18本の媒体照合・重複防止・グループ配置・実行先は `tests/eighteen-videos.test.mjs` で確認。新の実行先は `content/new-portal-data.json`。新旧の操作データを無断で混在させない。

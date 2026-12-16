@@ -36,7 +36,7 @@ export function shellPage(title, crumbs, parent, body) {
 }
 export function detailPage(theme, category, body, script) {
   const page = shellPage(theme.title,
-    [{title:'Lrの基本',href:'index.html'},{title:category.title,href:`${category.id}.html`},{title:theme.title}],
+    [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title,href:`${category.id}.html`},{title:theme.title}],
     {title:category.title,href:`${category.id}.html`},
     body + `<a class="back bottom-back" href="${escape(category.id)}.html">← ${escape(category.title)}へ</a>`);
   return script ? page.replace('</body>',`<script type="module" src="${escape(script)}"></script>\n</body>`) : page;
@@ -51,41 +51,53 @@ export async function buildLearning() {
   const catalog = JSON.parse(await readFile(new URL('content/learning-catalog.json',root),'utf8'));
   const portal = JSON.parse(await readFile(new URL('content/new-portal-data.json',root),'utf8'));
   const entries = [
-    {title:'Lrの基本',icon:'🎓',href:'../basics/index.html',color:'teal'},
-    {title:'レッスン後にやること',icon:'🔥',href:'after-lesson.html',color:'red'},
+    {title:'Lrの基本',subtitle:'動画でやり方を確認',icon:'🎓',href:'../basics/index.html',color:'teal'},
+    {title:'今日やること',subtitle:'出欠・日報・提出',icon:'✅',href:'after-lesson.html',color:'red'},
     {title:'よくある質問（FAQ）',icon:'❓',href:'faq.html',color:'blue'},
     {title:'申請関係',icon:'📝',href:'apply.html',color:'purple'}
   ];
-  const tiles = entries.map(e => `<a class="category-tile tile-${escape(e.color)}" href="${escape(e.href)}"><span class="tile-icon" aria-hidden="true">${e.icon}</span><span>${escape(e.title)}</span></a>`).join('');
+  const tiles = entries.map(e => `<a class="category-tile tile-${escape(e.color)}" href="${escape(e.href)}"><span class="tile-icon" aria-hidden="true">${e.icon}</span><span>${escape(e.title)}</span>${e.subtitle ? `<small>${escape(e.subtitle)}</small>` : ''}</a>`).join('');
   const top = shellPage('Lr 講師ポータル', [{title:'ポータル'}], null,
     `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav>`);
   await writeFile(new URL('new/index.html',root),top);
   const categories = visibleCategories(catalog);
-  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画</small></a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
+  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
   await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},'<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>1分23秒</small></button>'+body),'../'));
   for (const category of catalog.categories) {
     const themes = catalog.themes.filter(t => t.category === category.id && t.ready === true);
-    const body = themes.length ? `<nav class="tile-grid" aria-label="${escape(category.title)}のテーマ">${themes.map(t => `<a class="theme-tile" href="${escape(t.id)}.html"><img src="${escape(t.poster)}" alt="" width="120" height="68"><span><span class="tile-title">${escape(t.title)}</span><span class="duration">▶ ${escape(t.duration)}</span></span></a>`).join('')}</nav>` : '';
-    const preview = category.preview ? `<p class="pending-topics">予告：${escape(category.preview)}</p>` : '';
-    await writeFile(new URL(`basics/${category.id}.html`,root),shellPage(category.title,[{title:'Lrの基本',href:'index.html'},{title:category.title}],{title:'Lrの基本',href:'index.html'},body + preview));
-  }
-  // Reuse existing destinations; only local routing pages are new.
-  for (const [id, categoryId, title] of [['after-lesson','today','レッスン後にやること'],['apply','apply','申請関係']]) {
-    const source = portal.categories.find(c => c.id === categoryId);
-    const items = videoSubmissionItems(source.items,portal.videoSubmission)
-      .filter(item => item.id !== 't-3'); // Old instructions stay on the old portal only.
-    const list = items.map(item => ({...item,icon:item.id === 't-2-saitama' ? '↑' : item.icon})).map(item => `<a class="route-tile" href="${['t-1','t-2-saitama'].includes(item.id) ? escape(item.url) : item.url.startsWith('./basics/') ? '../'+item.url.slice(2) : `action-${escape(item.id)}.html`}">${item.icon ? `<span class="route-icon" style="background:${escape(item.badgeColor)}" aria-hidden="true">${escape(item.icon)}</span>` : ''}<span>${escape(item.title)}</span></a>`).join('');
-    await writeFile(new URL(`new/${id}.html`,root),shellPage(title,[{title:'ポータル',href:'index.html'},{title}],{title:'ポータル',href:'index.html'},`<nav class="tile-grid" aria-label="${title}の操作">${list}</nav>`));
-    for (const item of items.filter(i => !i.url.startsWith('./basics/'))) {
-      const action = `<p class="lead">${escape(item.desc || '')}</p><a class="action" href="${escape(item.url)}">${escape(item.title)}を開く →</a><a class="back bottom-back" href="${id}.html">← ${title}へ</a>`;
-      await writeFile(new URL(`new/action-${item.id}.html`,root),shellPage(item.title,[{title:'ポータル',href:'index.html'},{title,href:`${id}.html`},{title:item.title}],{title,href:`${id}.html`},action));
+    const cards = list => list.length ? `<nav class="tile-grid" aria-label="${escape(category.title)}のテーマ">${list.map(t => `<a class="theme-tile" href="${escape(t.id)}.html"><img src="${escape(t.poster)}" alt="" width="120" height="68"><span><span class="tile-title">${escape(t.title)}</span><span class="duration">▶ 動画を見る · ${escape(t.duration)}</span></span></a>`).join('')}</nav>` : '';
+    let body = cards(themes.filter(t=>!t.group));
+    for(const group of (category.groups || []).filter(g=>typeof g==='object')) {
+      const groupThemes=themes.filter(t=>t.group===group.id);
+      if(groupThemes.length) body+=`<section class="learning-group" aria-labelledby="group-${escape(group.id)}"><h2 id="group-${escape(group.id)}">${escape(group.title)}</h2><p class="muted">${escape(group.description || '')}</p>${cards(groupThemes)}</section>`;
     }
+    const preview = category.preview ? `<p class="pending-topics">予告：${escape(category.preview)}</p>` : '';
+    await writeFile(new URL(`basics/${category.id}.html`,root),shellPage(category.title,[{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title}],{title:'Lrの基本',href:'index.html'},body + preview));
   }
+  // Today's work goes directly to verified destinations. Learning stays in Lr basics.
+  const today=portal.categories.find(c=>c.id==='today');
+  const submitted=videoSubmissionItems(today.items,portal.videoSubmission).filter(i=>i.id.startsWith('t-2'));
+  if(submitted.length!==1) throw Error('Review current video submission destinations before generating the single entry');
+  const attendance=today.items.find(i=>i.id==='t-1');
+  const apply=portal.categories.find(c=>c.id==='apply');
+  const kadai=apply.items.find(i=>i.id==='a-1');
+  const actions=[{title:'出席をつける',note:'レッスン開始時',icon:'✓',url:attendance.url},{title:'日報を出す',note:'体験があった日・当日中',icon:'✎',dialog:true},{title:'【提出】レッスン動画',note:'当日を含めて3日以内',icon:'↑',url:submitted[0].url},{title:'課題曲を提出する',note:'次の曲へ替わるレッスンの前日まで',icon:'♫',url:kadai.url}];
+  const dailyBody=await readFile(new URL('content/nippo-taiken-body.html',root),'utf8');
+  const dailyDialog=dailyBody.match(/<dialog[\s\S]*?<\/dialog>/)[0];
+  const actionTiles=actions.map(a=>{
+    const inside=`<span class="route-icon" aria-hidden="true">${a.icon}</span><span>${escape(a.title)}</span><small>${escape(a.note)}</small>`;
+    return a.dialog ? `<button class="route-tile" id="daily-report-action" type="button" aria-haspopup="dialog">${inside}</button>` : `<a class="route-tile" href="${escape(a.url)}">${inside}</a>`;
+  }).join('');
+  let todayPage=shellPage('今日やること',[{title:'ポータル',href:'index.html'},{title:'今日やること'}],{title:'ポータル',href:'index.html'},`<p class="muted">やることを選ぶと、操作する画面へ進めます。</p><nav class="tile-grid" aria-label="今日やることの操作">${actionTiles}</nav><a class="back bottom-back" href="../basics/tasks.html">やり方を動画で確認する →</a>${dailyDialog}`);
+  todayPage=todayPage.replace('</body>','<script type="module" src="../assets/daily-report.mjs"></script>\n</body>');
+  await writeFile(new URL('new/after-lesson.html',root),todayPage);
+  const applyTiles=apply.items.map(item=>`<a class="route-tile" href="${escape(item.url)}">${escape(item.title)}</a>`).join('');
+  await writeFile(new URL('new/apply.html',root),shellPage('申請関係',[{title:'ポータル',href:'index.html'},{title:'申請関係'}],{title:'ポータル',href:'index.html'},`<nav class="tile-grid" aria-label="申請の操作">${applyTiles}</nav>`));
   await writeFile(new URL('new/faq.html',root),shellPage('よくある質問（FAQ）',[{title:'ポータル',href:'index.html'},{title:'よくある質問（FAQ）'}],{title:'ポータル',href:'index.html'},'<a class="action" href="https://syoshinsya-dance-school-web.github.io/lr-faq/">よくある質問（FAQ）を開く →</a>'));
   for (const theme of catalog.themes.filter(t => t.ready === true)) {
     const category = catalog.categories.find(c => c.id === theme.category);
     const detailBody = await readFile(new URL(`content/${theme.id}-body.html`,root),'utf8');
-    const detail = detailPage(theme,category,detailBody,theme.id === 'nippo-taiken' ? '../assets/daily-report.mjs' : null);
+    const detail = detailPage(theme,category,detailBody.replace('覚えるのは、この3つ','ここだけ確認'),theme.id === 'nippo-taiken' ? '../assets/daily-report.mjs' : null);
     await writeFile(new URL(`basics/${theme.id}.html`,root),detail);
   }
 }
