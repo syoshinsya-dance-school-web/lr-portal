@@ -47,8 +47,22 @@ export function systemGuideDialog(prefix) {
 export function withSystemGuide(html, prefix) {
   return html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/system-guide.css">\n</head>`).replace('</body>',`${systemGuideDialog(prefix)}<script type="module" src="${prefix}assets/system-guide.mjs"></script>\n</body>`);
 }
+export function applyPointHeadings(body,entry) {
+  if(!entry || entry.status!=='approved') return body;
+  const match=body.match(/<ol class="points">([\s\S]*?)<\/ol>/);
+  if(!match) throw Error(`Missing original points: ${entry.id}`);
+  let index=0;
+  const points=match[1].replace(/<li>([\s\S]*?)<\/li>/g,(_,original)=>{
+    const heading=entry.headings[index++];
+    if(!heading) throw Error(`Missing approved heading: ${entry.id}`);
+    return `<li><strong class="point-heading">${escape(heading)}</strong><div class="point-original">${original}</div></li>`;
+  });
+  if(index!==3 || entry.headings.length!==3) throw Error(`Expected three approved headings: ${entry.id}`);
+  return body.replace(match[0],`<ol class="points">${points}</ol>`);
+}
 export async function buildLearning() {
   const catalog = JSON.parse(await readFile(new URL('content/learning-catalog.json',root),'utf8'));
+  const headings = JSON.parse(await readFile(new URL('content/heading-proposals.json',root),'utf8'));
   const portal = JSON.parse(await readFile(new URL('content/new-portal-data.json',root),'utf8'));
   const entries = [
     {title:'Lrの基本',subtitle:'動画でやり方を確認',icon:'🎓',href:'../basics/index.html',color:'teal'},
@@ -97,7 +111,7 @@ export async function buildLearning() {
   for (const theme of catalog.themes.filter(t => t.ready === true)) {
     const category = catalog.categories.find(c => c.id === theme.category);
     const detailBody = await readFile(new URL(`content/${theme.id}-body.html`,root),'utf8');
-    const detail = detailPage(theme,category,detailBody.replace('覚えるのは、この3つ','ここだけ確認'),theme.id === 'nippo-taiken' ? '../assets/daily-report.mjs' : null);
+    const detail = detailPage(theme,category,applyPointHeadings(detailBody.replace('覚えるのは、この3つ','ここだけ確認'),headings.find(e=>e.id===theme.id)),theme.id === 'nippo-taiken' ? '../assets/daily-report.mjs' : null);
     await writeFile(new URL(`basics/${theme.id}.html`,root),detail);
   }
 }

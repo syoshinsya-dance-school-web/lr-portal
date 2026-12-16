@@ -22,7 +22,8 @@
       "体験結果は6つの選択肢から",
       "「入会したい」と「入会済み」は別"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "checkin",
@@ -38,7 +39,8 @@
       "押せるのは翌朝7時まで",
       "誤操作は自分で直さず事務局へ"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "doga-teishutsu",
@@ -54,7 +56,8 @@
       "横はキャプション付き・縦は無加工。週替わり",
       "在籍0人のクラスもソロ動画を提出"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "kadaikyoku",
@@ -70,7 +73,8 @@
       "クラス・期間・曲名を入れて更新",
       "名前がなければ連絡。曲の被りはOK"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lineworks-setup",
@@ -86,7 +90,8 @@
       "生徒との連絡はLINE WORKS。個人LINEは使わない",
       "組織図から「事務局」をグループへ招待"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lineworks-invite",
@@ -102,7 +107,8 @@
       "グループ名→招待→「外部」で生徒を選ぶ",
       "LINE未使用者に強制しない。個人LINEは使わない"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lesson-mae",
@@ -118,7 +124,8 @@
       "hacomonoで出席者・振替参加者を確認",
       "入れるスタジオは15分前から準備"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lesson-tojitsu",
@@ -134,7 +141,8 @@
       "在籍0人なら宣伝用のソロ撮影",
       "日報は当日中。チェックインの押し忘れは翌朝7時まで"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lesson-flow",
@@ -150,7 +158,8 @@
       "クラス別の時間配分を守る",
       "最後の5分は撮影と拍手・ハイタッチで締める"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lesson-naiyo1",
@@ -166,7 +175,8 @@
       "筋トレは理由を伝え、キツすぎない負荷に",
       "アイソレは見本・小さな音・できた瞬間の声かけ"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "lesson-naiyo2",
@@ -182,7 +192,8 @@
       "3割できたら褒める。間違いはフォロー",
       "聞く7割・つなぐ2割・話す1割"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "furiotoshi",
@@ -198,7 +209,8 @@
       "1週で進める量はクラス別に守る",
       "先週の振り返りはせず、その日の範囲を進める"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "taiken-taio",
@@ -214,7 +226,8 @@
       "先生のそばで、できた瞬間に褒める",
       "良かった点を伝え、笑顔でお礼"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "ryokin",
@@ -230,7 +243,8 @@
       "入会時は初月・翌月・入会金をまとめて",
       "体験は合計2回、1クラス1回・1,000円"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "furikae",
@@ -246,7 +260,8 @@
       "毎月1枚、休まなくても使えるチケット",
       "振替・チケット込みで月最大5レッスン"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "kaisu",
@@ -262,7 +277,8 @@
       "月4回12,400円・月3回9,900円。未使用分は繰越可",
       "予約は毎回、生徒自身がhacomonoで"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   },
   {
     "id": "taikai",
@@ -278,6 +294,7 @@
       "退会申請はhacomonoメッセージから",
       "休会制度なし。未払いの確認は事務局へ"
     ],
-    "status": "review"
+    "status": "approved",
+    "approvedOn": "2026-12-16"
   }
 ]

@@ -33,10 +33,11 @@ test('daily actions reuse real execution destinations and disclose the group-spe
  assert.ok((await read('basics/kadaikyoku.html')).includes(kadai.replaceAll('&','&amp;')));
  for(const id of ['lineworks-setup','lineworks-invite']){const page=await read('basics/'+id+'.html');assert.match(page,/操作する場所：LINE WORKSアプリ/);assert.doesNotMatch(page,/href="#"|lineworks:\/\//);}
 });
-test('51 proposed headings plus the video-only system guide are marked for review and preserve their original points',async()=>{
+test('51 approved headings appear with the original points and the system guide stays video only',async()=>{
  const entries=JSON.parse(await read('content/heading-proposals.json'));assert.equal(entries.length,18);
- for(const entry of entries){assert.equal(entry.headings.length,entry.id==='system-guide'?0:3);assert.equal(entry.originalPoints.length,entry.id==='system-guide'?0:3);assert.equal(entry.status,entry.id==='system-guide'?'video_only':'review');assert.ok(await read(entry.source));}
- const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,51);assert.match(html,/未適用/);
+ for(const entry of entries){assert.equal(entry.headings.length,entry.id==='system-guide'?0:3);assert.equal(entry.originalPoints.length,entry.id==='system-guide'?0:3);assert.equal(entry.status,entry.id==='system-guide'?'video_only':'approved');assert.ok(await read(entry.source));}
+ const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,51);assert.match(html,/本画面へ適用済み/);
+ for(const entry of entries.filter(e=>e.status==='approved')){const page=await read('basics/'+entry.id+'.html');assert.equal((page.match(/class="point-heading"/g)||[]).length,3);assert.equal((page.match(/class="point-original"/g)||[]).length,3);for(const heading of entry.headings)assert.ok(page.includes(heading));const source=await read(entry.source);const original=source.match(/<ol class="points">([\s\S]*?)<\/ol>/)[1];for(const match of original.matchAll(/<li>([\s\S]*?)<\/li>/g))assert.ok(page.includes(match[1]),entry.id+' retains original point');}
 });
 test('review corrections match the current invitation UI and keep withdrawal decisions with the office',async()=>{
  const invite=await read('basics/lineworks-invite.html');assert.match(invite,/グループ名をタップ→「招待」→メンバー選択の「外部」タブ/);assert.doesNotMatch(invite,/右上「三」|外部メンバーを招待/);
