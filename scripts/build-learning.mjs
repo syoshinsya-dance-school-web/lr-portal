@@ -72,8 +72,12 @@ export async function buildLearning() {
   ];
   const tiles = entries.map(e => `<a class="category-tile tile-${escape(e.color)}" href="${escape(e.href)}"><span class="tile-icon" aria-hidden="true">${e.icon}</span><span>${escape(e.title)}</span>${e.subtitle ? `<small>${escape(e.subtitle)}</small>` : ''}</a>`).join('');
   const top = shellPage('Lr 講師ポータル', [{title:'ポータル'}], null,
-    `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav>`);
+    `<p class="lead">必要なときに、動画で確認して、そのまま行動へ。</p><p class="muted">初めての方は、育成担当と「Lrの基本」から確認しましょう。</p><nav class="tile-grid" aria-label="新ポータルの入口">${tiles}</nav><a class="back bottom-back" href="manuals.html">📘 マニュアル・資料を開く →</a>`);
   await writeFile(new URL('new/index.html',root),top);
+  const manualCategory=portal.categories.find(c=>c.id==='manual');
+  const manuals=manualCategory.items.filter(item=>['m-1','m-2'].includes(item.id));
+  const manualLinks=manuals.map(item=>`<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.id==='m-1'?'感動マニュアル（PDF）':'人気の先生になれるBOOK（PDF）')} <small>Googleドライブで開く（別タブ）</small></a>`).join('');
+  await writeFile(new URL('new/manuals.html',root),shellPage('マニュアル・資料',[{title:'ポータル',href:'index.html'},{title:'マニュアル・資料'}],{title:'ポータル',href:'index.html'},`<p class="muted">動画とあわせて、必要なときに元の資料を確認できます。</p><a class="action" href="https://drive.google.com/drive/folders/1jBLJX3Ept1FVi7QTHFfOJE7aPt0pya2n" target="_blank" rel="noopener noreferrer">講師用マニュアル一式を開く（別タブ） →</a><h2>よく使う資料</h2><nav class="tile-grid" aria-label="マニュアルのPDF">${manualLinks}</nav>`));
   const categories = visibleCategories(catalog);
   const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
   await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},'<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>1分23秒</small></button>'+body),'../'));
