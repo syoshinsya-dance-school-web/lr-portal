@@ -35,10 +35,12 @@ export function shellPage(title, crumbs, parent, body) {
 `;
 }
 export function detailPage(theme, category, body, script) {
+  const lessonExplanation = category.id === "lesson";
+  const parent = lessonExplanation ? {title:"手順・ルールの説明",href:"lesson-guide.html"} : {title:category.title,href:`${category.id}.html`};
   const page = shellPage(theme.title,
-    [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title,href:`${category.id}.html`},{title:theme.title}],
-    {title:category.title,href:`${category.id}.html`},
-    body + `<a class="back bottom-back" href="${escape(category.id)}.html">← ${escape(category.title)}へ</a>`);
+    [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title,href:`${category.id}.html`},...(lessonExplanation ? [parent] : []),{title:theme.title}],
+    parent,
+    body + `<a class="back bottom-back" href="${escape(parent.href)}">← ${escape(parent.title)}へ</a>`);
   return script ? page.replace('</body>',`<script type="module" src="${escape(script)}"></script>\n</body>`) : page;
 }
 export function systemGuideDialog(prefix) {
@@ -79,7 +81,9 @@ export async function buildLearning() {
   const manualLinks=manuals.map(item=>`<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.id==='m-1'?'感動マニュアル（PDF）':'人気の先生になれるBOOK（PDF）')} <small>Googleドライブで開く（別タブ）</small></a>`).join('');
   await writeFile(new URL('new/manuals.html',root),shellPage('マニュアル・資料',[{title:'ポータル',href:'index.html'},{title:'マニュアル・資料'}],{title:'ポータル',href:'index.html'},`<p class="muted">動画とあわせて、必要なときに元の資料を確認できます。</p><a class="action" href="https://drive.google.com/drive/folders/1jBLJX3Ept1FVi7QTHFfOJE7aPt0pya2n" target="_blank" rel="noopener noreferrer">講師用マニュアル一式を開く（別タブ） →</a><h2>よく使う資料</h2><nav class="tile-grid" aria-label="マニュアルのPDF">${manualLinks}</nav>`));
   const categories = visibleCategories(catalog);
-  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
+  const lessonExamples = portal.categories.find(item => item.id === "video").items;
+  const lessonGuideCount = catalog.themes.filter(t => t.category === "lesson" && t.ready).length;
+  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${c.id === "lesson" ? `説明 ${lessonGuideCount}本・見本 ${lessonExamples.length}本` : `${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画`}</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
   await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},'<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>1分23秒</small></button>'+body),'../'));
   for (const category of catalog.categories) {
     const themes = catalog.themes.filter(t => t.category === category.id && t.ready === true);
@@ -90,9 +94,12 @@ export async function buildLearning() {
       if(groupThemes.length) body+=`<section class="learning-group" aria-labelledby="group-${escape(group.id)}"><h2 id="group-${escape(group.id)}">${escape(group.title)}</h2><p class="muted">${escape(group.description || '')}</p>${cards(groupThemes)}</section>`;
     }
     if (category.id === 'lesson') {
-      const examples = portal.categories.find(item => item.id === 'video').items;
-      const links = examples.map(item => `<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escape(item.title)}</span><small>動画を開く（別タブ）</small></a>`).join('');
-      body += `<section class="learning-group" aria-labelledby="lesson-examples"><h2 id="lesson-examples">レッスン見本・実践動画</h2><nav class="tile-grid" aria-label="レッスン見本・実践動画">${links}</nav></section>`;
+      const links = lessonExamples.map(item => `<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escape(item.title)}</span><small>動画を開く（別タブ）</small></a>`).join('');
+      const trail = [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:'レッスン',href:'lesson.html'}];
+      const parent = trail.at(-1);
+      await writeFile(new URL('basics/lesson-guide.html',root),shellPage('手順・ルールの説明',[...trail,{title:'手順・ルールの説明'}],parent,body));
+      await writeFile(new URL('basics/lesson-examples.html',root),shellPage('見本・実践動画',[...trail,{title:'見本・実践動画'}],parent,`<nav class="tile-grid" aria-label="見本・実践動画">${links}</nav>`));
+      body = `<nav class="tile-grid" aria-label="レッスンの動画一覧"><a class="category-tile tile-teal" href="lesson-guide.html"><strong>手順・ルールの説明</strong><small>${lessonGuideCount}本の動画</small></a><a class="category-tile tile-purple" id="lesson-examples" href="lesson-examples.html"><strong>見本・実践動画</strong><small>${lessonExamples.length}本の動画</small></a></nav>`;
     }
     const preview = category.preview ? `<p class="pending-topics">予告：${escape(category.preview)}</p>` : '';
     await writeFile(new URL(`basics/${category.id}.html`,root),shellPage(category.title,[{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title}],{title:'Lrの基本',href:'index.html'},body + preview));

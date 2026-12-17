@@ -13,7 +13,7 @@ test('the complete 18-video set has unique media, checked bytes and reachable le
   const page=await read(record.page);assert.ok(page.includes('../videos/'+record.file),record.id);
   if(record.id!=='system-guide'){
    const theme=catalog.themes.find(t=>t.id===record.id);assert.ok(theme);
-   const category=await read('basics/'+theme.category+'.html');assert.ok(category.includes(`href="${theme.id}.html"`));
+   const category=await read('basics/'+(theme.category === "lesson" ? "lesson-guide" : theme.category)+'.html');assert.ok(category.includes(`href="${theme.id}.html"`));
   }
  }
 });
