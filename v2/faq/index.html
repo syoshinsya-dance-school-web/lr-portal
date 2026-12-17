@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lr 講師FAQ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .back-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      cursor: pointer;
+      font-size: 14px;
+      color: #374151;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .back-bar:active { background: #f3f4f6; }
+
+    .back-bar.visible { display: flex; }
+
+    .back-arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    /* ===== CATEGORY GRID ===== */
+    #view-categories {
+      padding: 20px 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .cat-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 24px 12px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.12s, box-shadow 0.12s;
+      min-height: 110px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .cat-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .cat-icon { font-size: 32px; line-height: 1; }
+
+    /* Color schemes */
+    .cat-btn.blue    { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .cat-btn.purple  { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+    .cat-btn.teal    { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+    .cat-btn.amber   { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .cat-btn.red     { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .cat-btn.gray    { background: linear-gradient(135deg, #6b7280, #374151); }
+    .cat-btn.coral   { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+    /* Wide button for odd last item */
+    .cat-btn.wide {
+      grid-column: span 2;
+      flex-direction: row;
+      justify-content: center;
+      min-height: 80px;
+      padding: 16px 24px;
+      gap: 14px;
+      font-size: 15px;
+    }
+
+    .cat-btn.wide .cat-icon { font-size: 28px; }
+
+    /* ===== QUESTION LIST ===== */
+    #view-questions {
+      display: none;
+      padding: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .q-btn {
+      background: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: background 0.15s, transform 0.1s;
+      line-height: 1.45;
+    }
+
+    .q-btn:active {
+      background: #f9fafb;
+      transform: scale(0.98);
+    }
+
+    .q-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .q-arrow {
+      color: #9ca3af;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ===== ANSWER PANEL ===== */
+    #view-answer {
+      display: none;
+      padding: 16px 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .answer-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    .answer-q-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    .answer-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .answer-body {
+      padding: 18px;
+    }
+
+    .answer-a-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .answer-text {
+      font-size: 15px;
+      color: #111827;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .answer-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    /* Nav buttons at bottom of answer */
+    .answer-nav {
+      padding: 12px 18px 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .nav-btn:active { opacity: 0.7; }
+
+    .nav-btn.secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .nav-btn.primary {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    /* Loading state */
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+  </style>
+<link rel="stylesheet" href="faq-refresh.css">
+</head>
+<body>
+
+<header>
+  <h1>Lr 講師FAQ</h1>
+  <p>迷ったときに、その場で確認</p>
+</header>
+
+
+<a class="portal-return" href="../../">← ポータルへ</a>
+<nav class="page-trail" id="page-trail" aria-label="現在地"></nav>
+<button class="back-bar" id="back-bar" type="button"><span class="back-arrow" aria-hidden="true">←</span><span id="back-label">戻る</span></button>
+<main id="faq-main">
+<div id="view-categories">
+  <section class="search-panel" aria-label="FAQを探す">
+    <label for="faq-search">何について知りたい？</label>
+    <p class="search-hint" id="search-hint">「振替」「退会」など、短い言葉で探せます。</p>
+    <div class="search-input-row"><input type="search" id="faq-search" placeholder="例：振替、チケット、退会" aria-describedby="search-hint" maxlength="100"><button type="button" id="search-clear">消す</button></div>
+    <p id="search-status" role="status" aria-live="polite"></p>
+    <div class="q-list" id="search-results"></div>
+  </section>
+  <section class="popular-panel" id="popular-panel" aria-labelledby="popular-title"><h2 id="popular-title">よく使う質問</h2><div class="q-list" id="popular-questions"></div></section>
+  <h2 class="section-title" id="categories-title">カテゴリから探す</h2>
+  <div class="grid" id="cat-grid">
+    <div class="loading">読み込み中…</div>
+  </div>
+</div>
+
+<div id="view-questions">
+  <h2 id="category-title" tabindex="-1"></h2><div class="q-list" id="q-list"></div><a class="list-home" href="#">← FAQトップへ</a>
+</div>
+
+<div id="view-answer">
+  <div class="answer-card" id="answer-card"></div>
+</div>
+
+</main>
+<footer><a class="portal-return" href="../../">← ポータルへ</a></footer>
+<script>
+  const DATA_URL = './faq-data.json?v=20261216-approved';
+  let data = null;
+  const listPositions = new Map();
+  let currentCategory = null;
+  let currentView = 'categories';
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const COLOR_BADGE = {blue:'#7356a8',purple:'#92577f',teal:'#357966',amber:'#94632e',red:'#a8335e',gray:'#6d6275',coral:'#a75835'};
+  const route = (cat,item) => cat ? '#category='+encodeURIComponent(cat.id)+(item ? '&question='+encodeURIComponent(item.id) : '') : '#';
+  function rememberPosition() {
+    if(currentView==='questions' && currentCategory) listPositions.set(currentCategory.id,window.scrollY);
+  }
+  function go(cat,item) { rememberPosition(); location.hash=route(cat,item); }
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+  function questionButton(cat,item,withCategory=false) {
+    const btn=document.createElement('button');btn.type='button';btn.className='q-btn';
+    btn.innerHTML=`<span class="q-badge" style="background:${COLOR_BADGE[cat.color]}" aria-hidden="true">Q</span><span class="question-title">${withCategory ? `<small>${escape(cat.label)}</small>` : ''}${escape(item.q)}</span><span class="q-arrow" aria-hidden="true">›</span>`;
+    btn.addEventListener('click',()=>go(cat,item));return btn;
+  }
+  const findFaq = id => data.categories.flatMap(cat=>cat.items.map(item=>({cat,item}))).find(entry=>entry.item.id===id);
+  function searchFaq(query) {
+    const terms=normalize(query).split(/[、,]/).filter(Boolean);
+    if(!terms.length)return [];
+    return data.categories.flatMap(cat=>cat.items.map(item=>({cat,item}))).filter(({cat,item})=>terms.every(term=>normalize(cat.label+item.id+item.q+item.a+(item.canonicalId ? findFaq(item.canonicalId)?.item.a||'' : '')).includes(term)));
+  }
+  function renderSearch() {
+    if(!data)return;
+    const query=document.getElementById('faq-search').value.trim();
+    const results=document.getElementById('search-results');results.replaceChildren();
+    for(const id of ['cat-grid','categories-title','popular-panel']) document.getElementById(id).style.display=query?'none':'';
+    const matches=searchFaq(query);
+    document.getElementById('search-status').textContent=query?(matches.length ? matches.length+'件見つかりました' : '見つかりませんでした。別の言葉で探すか、「消す」を押してカテゴリから確認してください。'):'';
+    for(const {cat,item} of matches)results.appendChild(questionButton(cat,item,true));
+  }
+  document.getElementById('faq-search').addEventListener('input',renderSearch);
+  document.getElementById('search-clear').addEventListener('click',()=>{document.getElementById('faq-search').value='';renderSearch();});
+  function renderCategories() {
+    const grid=document.getElementById('cat-grid');grid.replaceChildren();
+    data.categories.forEach((cat,i)=>{
+      const btn=document.createElement('button');btn.type='button';
+      btn.className=`cat-btn ${cat.color}${i===data.categories.length-1 && data.categories.length%2 ? ' wide' : ''}`;
+      btn.innerHTML=`<span class="cat-icon" aria-hidden="true">${escape(cat.icon)}</span><span>${escape(cat.label)}</span><small>${cat.items.length}件の質問</small>`;
+      btn.addEventListener('click',()=>go(cat));grid.appendChild(btn);
+    });
+    const popular=document.getElementById('popular-questions');popular.replaceChildren();
+    for(const id of ['3-4','2-1','1-1']){const cat=data.categories.find(c=>c.items.some(i=>i.id===id));if(cat)popular.appendChild(questionButton(cat,cat.items.find(i=>i.id===id)));}
+  }
+  function showQuestions(cat) {
+    document.getElementById('category-title').textContent=cat.label;
+    const list=document.getElementById('q-list');list.replaceChildren();
+    cat.items.forEach(item=>list.appendChild(questionButton(cat,item)));
+  }
+  function showAnswer(cat,item) {
+    const card=document.getElementById('answer-card');
+    const pendingNotice=["2-2", "2-4", "2-6", "2-7", "3-2", "4-1", "4-3", "8-2"].includes(item.id) ? '<p class="pending-notice">この項目は条件確認待ちです。従来の文面を表示しています。</p>' : '';
+    const paragraphs=item.a.split(/\n|(?<=。)/u).filter(Boolean).map(text=>`<p>${escape(text)}</p>`).join('');
+    const related=(item.relatedIds||[]).map(findFaq).filter(Boolean).map(({cat:targetCategory,item:target})=>`<a class="faq-related" href="${route(targetCategory,target)}">${escape(target.id)}：${escape(target.q)} →</a>`).join('');
+    const actions=(item.actions||[]).filter(action=>action.url==='https://syoshinsya-dance-school.com/contact/').map(action=>`<a class="faq-related" href="${escape(action.url)}" target="_blank" rel="noopener noreferrer">${escape(action.label)}（別タブ） →</a>`).join('');
+    card.innerHTML=`<div class="answer-q-head"><span class="answer-cat-tag" style="background:${COLOR_BADGE[cat.color]}">${escape(cat.label)}</span><h2 tabindex="-1" id="answer-title">${escape(item.q)}</h2></div><div class="answer-body"><div class="answer-a-label">回答</div>${pendingNotice}<div class="answer-text">${paragraphs}</div>${related ? `<nav class="faq-references" aria-label="関連するFAQ">${related}</nav>` : ''}${actions ? `<nav class="faq-references" aria-label="手続き先">${actions}</nav>` : ''}</div><nav class="answer-nav" aria-label="回答の下の移動"><a class="nav-btn primary" href="${route(cat)}">← ${escape(cat.label)}の質問一覧へ</a><a class="nav-btn secondary" href="#">FAQトップへ</a></nav>`;
+  }
+  function renderRoute() {
+    rememberPosition();
+    const params=new URLSearchParams(location.hash.slice(1));
+    const cat=data.categories.find(c=>c.id===params.get('category'));
+    const item=cat?.items.find(i=>i.id===params.get('question'));
+    const view=item ? 'answer' : cat ? 'questions' : 'categories';
+    currentCategory=cat;currentView=view;
+    if(cat)showQuestions(cat);
+    if(item)showAnswer(cat,item);
+    for(const name of ['categories','questions','answer']) document.getElementById('view-'+name).style.display=name===view?'block':'none';
+    const bar=document.getElementById('back-bar');bar.classList.toggle('visible',view!=='categories');
+    document.getElementById('back-label').textContent=item ? cat.label+'の質問一覧へ戻る' : 'FAQトップへ戻る';
+    bar.onclick=()=>go(item ? cat : null);
+    document.getElementById('page-trail').innerHTML='<a href="../../">ポータル</a> <span aria-hidden="true">›</span> '+(cat ? '<a href="#">FAQトップ</a>' : '<span aria-current="page">FAQトップ</span>')+(cat ? ' <span aria-hidden="true">›</span> '+(item ? `<a href="${route(cat)}">${escape(cat.label)}</a>` : `<span aria-current="page">${escape(cat.label)}</span>`) : '')+(item ? ` <span aria-hidden="true">›</span> <span aria-current="page">${escape(item.q)}</span>` : '');
+    document.title=(item?.q || cat?.label || 'FAQトップ')+' | Lr 講師FAQ';
+    requestAnimationFrame(()=>window.scrollTo({top:view==='questions' ? listPositions.get(cat.id)||0 : 0,behavior:'instant'}));
+  }
+  window.addEventListener('hashchange',()=>{if(data)renderRoute();});
+  async function loadData() {
+    try {const res=await fetch(DATA_URL,{cache:'no-cache'});if(!res.ok)throw Error('fetch');data=await res.json();renderCategories();renderRoute();}
+    catch {document.getElementById('cat-grid').innerHTML='<p>読み込みに失敗しました。ページを再読み込みしてください。</p>';}
+  }
+  loadData();
+</script>
+</body>
+</html>
