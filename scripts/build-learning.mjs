@@ -89,6 +89,11 @@ export async function buildLearning() {
       const groupThemes=themes.filter(t=>t.group===group.id);
       if(groupThemes.length) body+=`<section class="learning-group" aria-labelledby="group-${escape(group.id)}"><h2 id="group-${escape(group.id)}">${escape(group.title)}</h2><p class="muted">${escape(group.description || '')}</p>${cards(groupThemes)}</section>`;
     }
+    if (category.id === 'lesson') {
+      const examples = portal.categories.find(item => item.id === 'video').items;
+      const links = examples.map(item => `<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escape(item.title)}</span><small>動画を開く（別タブ）</small></a>`).join('');
+      body += `<section class="learning-group" aria-labelledby="lesson-examples"><h2 id="lesson-examples">レッスン見本・実践動画</h2><nav class="tile-grid" aria-label="レッスン見本・実践動画">${links}</nav></section>`;
+    }
     const preview = category.preview ? `<p class="pending-topics">予告：${escape(category.preview)}</p>` : '';
     await writeFile(new URL(`basics/${category.id}.html`,root),shellPage(category.title,[{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本',href:'index.html'},{title:category.title}],{title:'Lrの基本',href:'index.html'},body + preview));
   }
