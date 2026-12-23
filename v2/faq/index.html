@@ -321,7 +321,7 @@
 </main>
 <footer><a class="portal-return" href="../../">← ポータルへ</a></footer>
 <script>
-  const DATA_URL = './faq-data.json?v=20261216-approved';
+  const DATA_URL = './faq-data.json?v=20261223-videos20';
   let data = null;
   const listPositions = new Map();
   let currentCategory = null;
@@ -378,7 +378,8 @@
     const paragraphs=item.a.split(/\n|(?<=。)/u).filter(Boolean).map(text=>`<p>${escape(text)}</p>`).join('');
     const related=(item.relatedIds||[]).map(findFaq).filter(Boolean).map(({cat:targetCategory,item:target})=>`<a class="faq-related" href="${route(targetCategory,target)}">${escape(target.id)}：${escape(target.q)} →</a>`).join('');
     const actions=(item.actions||[]).filter(action=>action.url==='https://syoshinsya-dance-school.com/contact/').map(action=>`<a class="faq-related" href="${escape(action.url)}" target="_blank" rel="noopener noreferrer">${escape(action.label)}（別タブ） →</a>`).join('');
-    card.innerHTML=`<div class="answer-q-head"><span class="answer-cat-tag" style="background:${COLOR_BADGE[cat.color]}">${escape(cat.label)}</span><h2 tabindex="-1" id="answer-title">${escape(item.q)}</h2></div><div class="answer-body"><div class="answer-a-label">回答</div>${pendingNotice}<div class="answer-text">${paragraphs}</div>${related ? `<nav class="faq-references" aria-label="関連するFAQ">${related}</nav>` : ''}${actions ? `<nav class="faq-references" aria-label="手続き先">${actions}</nav>` : ''}</div><nav class="answer-nav" aria-label="回答の下の移動"><a class="nav-btn primary" href="${route(cat)}">← ${escape(cat.label)}の質問一覧へ</a><a class="nav-btn secondary" href="#">FAQトップへ</a></nav>`;
+    const videos=(item.relatedVideos||[]).filter(video=>video.url==='https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/hikitsugi.html').map(video=>`<a class="faq-related" href="../basics/hikitsugi.html">▶ ${escape(video.label)} →</a>`).join('');
+    card.innerHTML=`<div class="answer-q-head"><span class="answer-cat-tag" style="background:${COLOR_BADGE[cat.color]}">${escape(cat.label)}</span><h2 tabindex="-1" id="answer-title">${escape(item.q)}</h2></div><div class="answer-body"><div class="answer-a-label">回答</div>${pendingNotice}<div class="answer-text">${paragraphs}</div>${related ? `<nav class="faq-references" aria-label="関連するFAQ">${related}</nav>` : ''}${videos ? `<nav class="faq-references" aria-label="関連する動画">${videos}</nav>` : ''}${actions ? `<nav class="faq-references" aria-label="手続き先">${actions}</nav>` : ''}</div><nav class="answer-nav" aria-label="回答の下の移動"><a class="nav-btn primary" href="${route(cat)}">← ${escape(cat.label)}の質問一覧へ</a><a class="nav-btn secondary" href="#">FAQトップへ</a></nav>`;
   }
   function renderRoute() {
     rememberPosition();
