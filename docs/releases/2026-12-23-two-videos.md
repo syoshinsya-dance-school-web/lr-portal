@@ -34,3 +34,11 @@
 - `docs/review/video-headings-current.md`
 - `docs/review/video-verification-current.json`
 - `README.md`
+
+## 公開結果
+
+公開コミット：bfd0cde88fff1dd9142430cd7d10c83a665ed344。GitHub Pagesで更新ページ・FAQ関連リンクを取得し、動画2本は納品MP4とSHA256が一致することを確認。
+
+本番トップ：https://syoshinsya-dance-school-web.github.io/lr-portal/
+
+公開前の本番スナップショットで動画提出11テスト成功。旧専用配備テスト1件は、変更前のmainでも同じ data-system-guide 不一致で失敗する既存状態。旧への配備は停止中のため今回の変更対象外。
