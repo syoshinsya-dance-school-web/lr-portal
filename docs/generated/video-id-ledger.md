@@ -26,4 +26,3 @@
 | SYS-01 | system-guide | 基本システム | 83.02 | 1 | published | true | false | standard |
 
 ## 予約・中止番号
-

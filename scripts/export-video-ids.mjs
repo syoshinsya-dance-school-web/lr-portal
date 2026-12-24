@@ -8,7 +8,7 @@ export function exportData(c){
 }
 export async function exportVideoIds({check=false,baseline='HEAD'}={}){
  const c=validateCatalog(await loadCurrent(),await loadBaseline(baseline));await verifyFiles(c);
- const data=exportData(c),md=['# Lr動画ID台帳（自動生成・編集禁止）','','正本：content/learning-catalog.json。AI案内は今回すべて無効。公開状態とAI案内許可は別。','','| 動画番号 | 教材ID | タイトル | 秒 | revision | 状態 | 掲載 | AI案内 | 案内条件 |','|---|---|---|---:|---:|---|---|---|---|',...data.videos.map(v=>`| ${v.video_id} | ${v.learning_id} | ${v.title.replaceAll('|','\\|')} | ${v.duration_seconds} | ${v.revision} | ${v.status} | ${v.portal_listed} | ${v.ai_guidance.enabled} | ${v.ai_guidance.mode} |`),'','## 予約・中止番号','',...data.reservations.map(v=>`- ${v.video_id} / ${v.learning_id} / ${v.status}`),''].join('\n');
+ const data=exportData(c),md=['# Lr動画ID台帳（自動生成・編集禁止）','','正本：content/learning-catalog.json。AI案内は今回すべて無効。公開状態とAI案内許可は別。','','| 動画番号 | 教材ID | タイトル | 秒 | revision | 状態 | 掲載 | AI案内 | 案内条件 |','|---|---|---|---:|---:|---|---|---|---|',...data.videos.map(v=>`| ${v.video_id} | ${v.learning_id} | ${v.title.replaceAll('|','\\|')} | ${v.duration_seconds} | ${v.revision} | ${v.status} | ${v.portal_listed} | ${v.ai_guidance.enabled} | ${v.ai_guidance.mode} |`),'','## 予約・中止番号','',...data.reservations.map(v=>`- ${v.video_id} / ${v.learning_id} / ${v.status}`),''].join('\n').trimEnd()+'\n';
  const outputs={'content/generated/video_ids.json':JSON.stringify(data,null,2)+'\n','docs/generated/video-id-ledger.md':md};
  for(const [path,body] of Object.entries(outputs)){
   const url=new URL(path,root);if(check){if(await readFile(url,'utf8')!==body)throw Error(`Stale generated file: ${path}`);}else{await mkdir(new URL('./',url),{recursive:true});await writeFile(url,body);}
