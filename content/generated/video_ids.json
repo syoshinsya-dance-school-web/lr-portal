@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "policy": "metadata_only_no_access_control",
+  "videos": [
+    {
+      "video_id": "DAY-02",
+      "learning_id": "nippo-taiken",
+      "topic_ids": [],
+      "title": "体験があった日の日報",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 57.97,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/nippo-taiken.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-nippo-taiken.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "DAY-01",
+      "learning_id": "checkin",
+      "topic_ids": [],
+      "title": "チェックインのやり方",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 55.59,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/checkin.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-checkin.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "DAY-03",
+      "learning_id": "doga-teishutsu",
+      "topic_ids": [],
+      "title": "動画提出の決まり",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 97.13,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/doga-teishutsu.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-doga-teishutsu.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "DAY-04",
+      "learning_id": "kadaikyoku",
+      "topic_ids": [],
+      "title": "課題曲提出",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 116.7,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/kadaikyoku.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-kadaikyoku.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "SET-01",
+      "learning_id": "lineworks-setup",
+      "topic_ids": [],
+      "title": "LINE WORKS設定",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 93.39,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lineworks-setup.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lineworks-setup.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "SET-02",
+      "learning_id": "lineworks-invite",
+      "topic_ids": [],
+      "title": "新しい生徒をLINE WORKSへ招待",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 93.18,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lineworks-invite.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lineworks-invite.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "OUT-01",
+      "learning_id": "hikitsugi",
+      "topic_ids": [],
+      "title": "講師引き継ぎルール",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 187.43,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/hikitsugi.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-hikitsugi.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "context_only",
+        "contexts": [
+          "instructor_handover"
+        ]
+      }
+    },
+    {
+      "video_id": "LES-02",
+      "learning_id": "lesson-mae",
+      "topic_ids": [],
+      "title": "レッスン前の決まり",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 64.85,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lesson-mae.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lesson-mae.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-03",
+      "learning_id": "lesson-tojitsu",
+      "topic_ids": [],
+      "title": "レッスン当日の決まり",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 83.2,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lesson-tojitsu.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lesson-tojitsu.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-01",
+      "learning_id": "lesson-flow",
+      "topic_ids": [],
+      "title": "全体の流れ",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 102.6,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lesson-flow.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lesson-flow.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-05",
+      "learning_id": "lesson-naiyo1",
+      "topic_ids": [],
+      "title": "各パートの教え方①",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 91.4,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lesson-naiyo1.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lesson-naiyo1.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-06",
+      "learning_id": "lesson-naiyo2",
+      "topic_ids": [],
+      "title": "各パートの教え方②",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 144.64,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/lesson-naiyo2.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-lesson-naiyo2.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-04",
+      "learning_id": "furiotoshi",
+      "topic_ids": [],
+      "title": "振り落とし",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 134.33,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/furiotoshi.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-furiotoshi.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-07",
+      "learning_id": "taiken-taio",
+      "topic_ids": [],
+      "title": "体験者への対応",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 80.29,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/taiken-taio.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-taiken-taio.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "LES-08",
+      "learning_id": "nyuukai-talk",
+      "topic_ids": [],
+      "title": "入会案内トーク",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 135.63,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/nyuukai-talk.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-nyuukai-talk.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "Q-01",
+      "learning_id": "ryokin",
+      "topic_ids": [],
+      "title": "料金・月謝",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 83.85,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/ryokin.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-ryokin.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "Q-02",
+      "learning_id": "furikae",
+      "topic_ids": [],
+      "title": "振替",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 66.71,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/furikae.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-furikae.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "Q-03",
+      "learning_id": "kaisu",
+      "topic_ids": [],
+      "title": "チケット制（フリー会員）",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 83.89,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/kaisu.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-kaisu.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "Q-04",
+      "learning_id": "taikai",
+      "topic_ids": [],
+      "title": "退会",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 132.38,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/taikai.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-taikai.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    },
+    {
+      "video_id": "SYS-01",
+      "learning_id": "system-guide",
+      "topic_ids": [],
+      "title": "基本システム",
+      "audiences": [
+        "instructor",
+        "trial_customer"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "duration_seconds": 83.02,
+      "detail_page_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/basics/index.html",
+      "thumbnail_url": "https://syoshinsya-dance-school-web.github.io/lr-portal/v2/assets/lr-system-guide.png",
+      "revision": 1,
+      "status": "published",
+      "portal_listed": true,
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      }
+    }
+  ],
+  "reservations": []
+}

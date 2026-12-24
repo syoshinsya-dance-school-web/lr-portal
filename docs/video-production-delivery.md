@@ -1,6 +1,6 @@
-# Lrマニュアル動画：共通制作・納品指示書（確認用案）
+# Lrマニュアル動画：共通制作・納品指示書（正式版）
 
-運用開始前の草案。番号体系・正本・採番担当の詳細は video-id-design.md を参照。既存20本の再生成は不要。
+富田承認済みの制作・納品ルール。番号体系・正本・採番担当の詳細は video-id-design.md を参照。既存20本の再生成は不要。
 
 ## 役割と着手
 
@@ -44,7 +44,7 @@ Desktop/Lrポータル改善案/納品/<video_id>/r<revision>/ にまとめる�
   "revision": 2,
   "file": "lr-nyuukai-talk.mp4",
   "topic_ids": [],
-  "audience": "instructor",
+  "audiences": ["instructor"],
   "publication_approval": "pending",
   "source_references": [],
   "duration_seconds": null,
@@ -67,3 +67,9 @@ Codexが番号/予約/ファイル/実尺/内容/要点/URLを確認→正本の
 管理番号は差し替え・カテゴリ移動・タイトル変更で変えない。廃止・中止の番号を新しい動画へ再利用しない。廃止情報はCodexがrepoに残す。
 
 正式台帳はポータルrepoの正本とその自動生成出力。Desktopの旧台帳は初期案の履歴であり更新先にしない。制作AIがrepoを直接読めない場合、Codexが今回の制作依頼に必要な予約済み情報を渡す。手元のコピーを新たな台帳として編集しない。
+
+## AI連携・公開範囲の受け渡し
+
+制作依頼には対象者audiences、公開範囲access、ポータル掲載の可否、AI案内可否ai_guidance、必要時のみの条件も含める。制作AIはこれらの権限・掲載・案内許可を判断して変更しない。現時点の全20本はAI案内無効。topic_idsは未確定のため空配列。本文の「講師向け」表記は閲覧制限を意味しない。
+
+採番の正本操作と追加・差し替えのコマンドは video-maintenance.md、AI開発側へのデータ仕様は line-ai-video-contract.md。正式台帳は content/generated/video_ids.json と docs/generated/video-id-ledger.md（自動生成）。Desktopの初期台帳は更新しない。

@@ -1,6 +1,6 @@
-# 動画管理番号の追加設計（確認用案）
+# 動画管理番号の追加設計（承認済み・実装仕様）
 
-状態：構造・実装方法の提案。教材JSON、HTML、動画、公開先は未変更。初期案20件を現行の19教材＋基本システム1本とファイル名で照合し、欠落・重複なし。
+状態：承認済み。ローカル実装・検証対象。本番公開・LINE AI/D1接続は今回行わない。初期案20件を現行の19教材＋基本システム1本とファイル名で照合し、欠落・重複なし。
 
 ## IDの役割
 
@@ -14,7 +14,7 @@
 
 FAQ ID（例 5-1）・教材ID・動画番号・topic_idは別の識別子。topic_idを動画番号やFAQ IDから推測・自動生成しない。1動画に複数topic、1topicに複数動画を許す。topic_idsが空でも視聴・掲載を妨げない。
 
-## 正式な管理場所の案
+## 正式な管理場所
 
 編集する正本は content/learning-catalog.json に統一する。
 
@@ -48,11 +48,11 @@ SYS / DAY / SET / LES / Q / OUT と初期20件の番号を採用する。接頭�
 3. scripts/export-video-ids.mjs：content/generated/video_ids.json と docs/generated/video-id-ledger.md を生成。正式なtopic一覧を取得できた段階で存在チェックを追加。LINE AIやD1への書き込みは別作業。
 4. scripts/build-learning.mjs：基本システムを正本参照に変更、published/readyを満たす動画だけ表示。廃止レコードで本数が増えないようにする。
 5. tests/video-ids.test.mjs：現行20件との対応、複数/未確定topic、重複・廃止番号再利用拒否、基本システムの別管理、画面の順序/URL不変を検証。
-6. docs/portal-spec.md / README.md：正本・採番担当・制作指示書への入口を明記。今回の案が確認されてから現行仕様へ昇格する。
+6. docs/portal-spec.md / README.md：正本・採番担当・制作指示書への入口を明記。本仕様を現行ルールとして適用する。
 
 主な影響は管理データと検証・出力生成。動画再生成、既存教材ID変更、既存URL変更、画面への番号表示、並べ替えは不要。生成する本数は20本のまま。LINE AI向けの公開データ/URLが必要な場合は公開範囲・廃止動画の扱いを確認して実装する。
 
-## 初期20件の対応（確認用・正式台帳ではない）
+## 初期20件の対応（導入時の履歴。現在値は自動生成台帳を参照）
 
 | video_id | 維持する教材ID | ファイル名 |
 |---|---|---|
@@ -76,3 +76,13 @@ SYS / DAY / SET / LES / Q / OUT と初期20件の番号を採用する。接頭�
 | Q-03 | kaisu | lr-kaisu.mp4 |
 | Q-04 | taikai | lr-taikai.mp4 |
 | OUT-01 | hikitsugi | lr-hikitsugi.mp4 |
+
+## 実装済みの拡張項目
+
+schema_version=1。再生時間は既存MP4のffmpegメタデータから実測し duration_seconds に保存。media_sha256 は実ファイルと検証し、動画を差し替えた場合は前版よりrevisionを増やす。初期のrevision=1は既存動画を今回の管理基準版にしたもの。
+
+audiences（対象者）、access.visibility / required_roles（公開範囲の記述）、ai_guidance.enabled / mode / contexts を追加。掲載状態は既存readyとstatusから導出し、portal_listedという重複した編集項目は置かない。今回はすべて公開媒体、20本のAI案内はfalse。OUT-01はcontext_only / instructor_handover。SYS-01は講師・体験者対象、ほか19本は講師対象。
+
+メタデータによって認証や閲覧制限が実装されたことにはならない。非publicを掲載しようとすると検証/生成を止める。実際の保護配信と既公開ファイルの撤去は別途設計・確認が必要。台帳・連携JSONは現在ローカルのrepo内のみで、公開プレビューやv2配備へ自動コピーしない。
+
+正式な制作指示書：video-production-delivery.md。連携仕様：line-ai-video-contract.md。追加・差し替え手順：video-maintenance.md。

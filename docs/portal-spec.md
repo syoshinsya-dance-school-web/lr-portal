@@ -204,3 +204,7 @@ FAQは短い即答として維持する。3ステップ以上の手順や誤案�
 - MP4は固定名 lr-nyuukai-talk.mp4（136秒）、lr-hikitsugi.mp4（187秒）。納品動画は無加工。関連見出し6件は会話で承認済み。
 - 本数：18→20、レッスン説明7→8、見本・実践13本は維持。日々7本のうち1本は必要時の引き継ぎであり、日常作業ではない。
 - `scripts/build-v2.mjs` で現在の配備ファイルを v2/ に生成する。確認用入口は /lr-portal/v2/new/index.html。過去の社長確認スナップショットは履歴として変更しない。
+
+## 最新確定：動画ID管理とAI連携メタデータ
+
+既存20本に承認済みvideo_idを追加。教材ID・固定パス・表示順・画面は維持。正本はcontent/learning-catalog.json、基本システムはstandaloneVideos。topic_idsは全件空配列。ready/statusから掲載を導出し、対象者・公開範囲・AI案内可否・必要時条件を分離する。現時点のAI案内は全件false。廃止・予約中止番号を再利用しない。台帳は自動生成のみ。詳細はvideo-id-design.md、制作はvideo-production-delivery.md、保守はvideo-maintenance.md、連携はline-ai-video-contract.md。本件はローカル実装・Git記録まで。今回のIDメタデータは未公開、LINE AI/D1へ未接続。

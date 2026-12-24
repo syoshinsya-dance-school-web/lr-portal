@@ -1,6 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {loadCurrent,validateCatalog,loadBaseline,portalListed} from './video-registry.mjs';
 import {videoSubmissionItems} from '../assets/new-video-submission.mjs';
 const root = new URL('../', import.meta.url);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -43,11 +44,13 @@ export function detailPage(theme, category, body, script) {
     body + `<a class="back bottom-back" href="${escape(parent.href)}">← ${escape(parent.title)}へ</a>`);
   return script ? page.replace('</body>',`<script type="module" src="${escape(script)}"></script>\n</body>`) : page;
 }
-export function systemGuideDialog(prefix) {
-  return `<dialog class="system-guide-dialog" id="system-guide-dialog" aria-labelledby="system-guide-title"><h2 id="system-guide-title">基本システム</h2><video controls playsinline preload="metadata" poster="${prefix}assets/lr-system-guide.png" aria-label="Lr基本システム説明動画"><source src="${prefix}videos/lr-system-guide.mp4" type="video/mp4"></video><form method="dialog"><button>閉じる</button></form></dialog>`;
+export function systemGuideDialog(prefix, guide) {
+  if (!portalListed(guide)) return "";
+  if (guide.access.visibility!=="public") throw Error("Protected delivery is not implemented");
+  return `<dialog class="system-guide-dialog" id="system-guide-dialog" aria-labelledby="system-guide-title"><h2 id="system-guide-title">基本システム</h2><video controls playsinline preload="metadata" poster="${prefix}${escape(guide.poster.replace('../',''))}" aria-label="Lr基本システム説明動画"><source src="${prefix}${escape(guide.video.replace('../',''))}" type="video/mp4"></video><form method="dialog"><button>閉じる</button></form></dialog>`;
 }
-export function withSystemGuide(html, prefix) {
-  return html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/system-guide.css">\n</head>`).replace('</body>',`${systemGuideDialog(prefix)}<script type="module" src="${prefix}assets/system-guide.mjs"></script>\n</body>`);
+export function withSystemGuide(html, prefix, guide) {
+  return html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/system-guide.css">\n</head>`).replace('</body>',`${systemGuideDialog(prefix,guide)}<script type="module" src="${prefix}assets/system-guide.mjs"></script>\n</body>`);
 }
 export function applyPointHeadings(body,entry) {
   if(!entry || entry.status!=='approved') return body;
@@ -63,7 +66,9 @@ export function applyPointHeadings(body,entry) {
   return body.replace(match[0],`<ol class="points">${points}</ol>`);
 }
 export async function buildLearning() {
-  const catalog = JSON.parse(await readFile(new URL('content/learning-catalog.json',root),'utf8'));
+  const catalog = validateCatalog(await loadCurrent(),await loadBaseline());
+  const system = catalog.standaloneVideos.find(v=>v.id==='system-guide');
+  if (catalog.themes.filter(portalListed).some(v=>v.access.visibility!=='public')) throw Error('Protected delivery is not implemented');
   const headings = JSON.parse(await readFile(new URL('content/heading-proposals.json',root),'utf8'));
   const portal = JSON.parse(await readFile(new URL('content/new-portal-data.json',root),'utf8'));
   const entries = [
@@ -82,11 +87,11 @@ export async function buildLearning() {
   await writeFile(new URL('new/manuals.html',root),shellPage('マニュアル・資料',[{title:'ポータル',href:'index.html'},{title:'マニュアル・資料'}],{title:'ポータル',href:'index.html'},`<p class="muted">動画とあわせて、必要なときに元の資料を確認できます。</p><a class="action" href="https://drive.google.com/drive/folders/1jBLJX3Ept1FVi7QTHFfOJE7aPt0pya2n" target="_blank" rel="noopener noreferrer">講師用マニュアル一式を開く（別タブ） →</a><h2>よく使う資料</h2><nav class="tile-grid" aria-label="マニュアルのPDF">${manualLinks}</nav>`));
   const categories = visibleCategories(catalog);
   const lessonExamples = portal.categories.find(item => item.id === "video").items;
-  const lessonGuideCount = catalog.themes.filter(t => t.category === "lesson" && t.ready).length;
-  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${c.id === "lesson" ? `説明 ${lessonGuideCount}本・見本 ${lessonExamples.length}本` : `${catalog.themes.filter(t=>t.category===c.id && t.ready).length}本の動画`}</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
-  await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},'<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>1分23秒</small></button>'+body),'../'));
+  const lessonGuideCount = catalog.themes.filter(t => t.category === "lesson" && portalListed(t)).length;
+  const body = categories.length ? `<nav class="tile-grid" aria-label="Lrの基本のカテゴリ">${categories.map(c => `<a class="category-tile tile-${escape(c.color)}" href="${escape(c.id)}.html"><span class="tile-icon" aria-hidden="true">${escape(c.icon)}</span><span>${escape(c.title)}</span><small>${c.id === "lesson" ? `説明 ${lessonGuideCount}本・見本 ${lessonExamples.length}本` : `${catalog.themes.filter(t=>t.category===c.id && portalListed(t)).length}本の動画`}</small>${c.description ? `<small>${escape(c.description)}</small>` : ''}</a>`).join('')}</nav>` : '<p class="muted">公開中のカテゴリはありません。</p>';
+  await writeFile(new URL('basics/index.html',root), withSystemGuide(shellPage('🎓 Lrの基本', [{title:'ポータル',href:'../new/index.html'},{title:'Lrの基本'}],{title:'ポータル',href:'../new/index.html'},(portalListed(system) ? '<button class="system-guide-banner" type="button" data-system-guide aria-haspopup="dialog">▶ 基本システム <small>'+escape(system.duration)+'</small></button>' : '')+body),'../',system));
   for (const category of catalog.categories) {
-    const themes = catalog.themes.filter(t => t.category === category.id && t.ready === true);
+    const themes = catalog.themes.filter(t => t.category === category.id && portalListed(t));
     const cards = list => list.length ? `<nav class="tile-grid" aria-label="${escape(category.title)}のテーマ">${list.map(t => `<a class="theme-tile" href="${escape(t.id)}.html"><img src="${escape(t.poster)}" alt="" width="120" height="68"><span><span class="tile-title">${escape(t.title)}</span><span class="duration">▶ 動画を見る · ${escape(t.duration)}</span></span></a>`).join('')}</nav>` : '';
     let body = cards(themes.filter(t=>!t.group));
     for(const group of (category.groups || []).filter(g=>typeof g==='object')) {
@@ -124,7 +129,13 @@ export async function buildLearning() {
   const applyTiles=apply.items.map(item=>`<a class="route-tile" href="${escape(item.url)}">${escape(item.title)}</a>`).join('');
   await writeFile(new URL('new/apply.html',root),shellPage('申請関係',[{title:'ポータル',href:'index.html'},{title:'申請関係'}],{title:'ポータル',href:'index.html'},`<nav class="tile-grid" aria-label="申請の操作">${applyTiles}</nav>`));
   await writeFile(new URL('new/faq.html',root),shellPage('よくある質問（FAQ）',[{title:'ポータル',href:'index.html'},{title:'よくある質問（FAQ）'}],{title:'ポータル',href:'index.html'},'<p class="muted">生徒に聞かれたとき・対応に迷ったときに確認できます。</p><a class="action" href="https://syoshinsya-dance-school-web.github.io/lr-faq/">FAQを探す・カテゴリを見る →</a><section aria-labelledby="faq-shortcuts"><h2 id="faq-shortcuts">よく使う質問へ</h2><nav class="tile-grid" aria-label="FAQのよく使う質問"><a class="route-tile" href="https://syoshinsya-dance-school-web.github.io/lr-faq/#category=kyukai&amp;question=3-3">振替のルールは？</a><a class="route-tile" href="https://syoshinsya-dance-school-web.github.io/lr-faq/#category=nyukai&amp;question=2-1">退会したいと言われたら？</a><a class="route-tile" href="https://syoshinsya-dance-school-web.github.io/lr-faq/#category=taiken&amp;question=1-1">体験は何回できる？</a></nav></section>'));
-  for (const theme of catalog.themes.filter(t => t.ready === true)) {
+  for (const theme of catalog.themes.filter(t=>t.status==='retired')) {
+    const category=catalog.categories.find(c=>c.id===theme.category);
+    const target=catalog.themes.find(t=>t.video_id===theme.replacement_video_id && portalListed(t));
+    const body='<p class="lead">この教材は掲載を終了しました。</p>'+(target ? `<a class="action" href="${escape(target.id)}.html">後継の教材を開く →</a>` : '');
+    await writeFile(new URL(`basics/${theme.id}.html`,root),detailPage(theme,category,body));
+  }
+  for (const theme of catalog.themes.filter(portalListed)) {
     const category = catalog.categories.find(c => c.id === theme.category);
     const detailBody = await readFile(new URL(`content/${theme.id}-body.html`,root),'utf8');
     const detail = detailPage(theme,category,applyPointHeadings(detailBody.replace('覚えるのは、この3つ','ここだけ確認'),headings.find(e=>e.id===theme.id)),theme.id === 'nippo-taiken' ? '../assets/daily-report.mjs' : null);

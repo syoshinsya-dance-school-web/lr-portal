@@ -44,7 +44,26 @@
       "duration": "58秒",
       "video": "../videos/lr-nippo-taiken.mp4",
       "poster": "../assets/lr-nippo-taiken.png",
-      "ready": true
+      "ready": true,
+      "video_id": "DAY-02",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 57.97,
+      "detail_page": "v2/basics/nippo-taiken.html",
+      "media_sha256": "b84cd9dd66169c38dadbc47386fa6cef0472145bd67ab33e4f9cabe6062f4184"
     },
     {
       "id": "checkin",
@@ -53,7 +72,26 @@
       "duration": "56秒",
       "video": "../videos/lr-checkin.mp4",
       "poster": "../assets/lr-checkin.png",
-      "ready": true
+      "ready": true,
+      "video_id": "DAY-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 55.59,
+      "detail_page": "v2/basics/checkin.html",
+      "media_sha256": "f2ea7f6507bad7df3ce2e3be8fce5eccf772a869c9b6ebf2cc19bd3aa22f0997"
     },
     {
       "id": "doga-teishutsu",
@@ -62,7 +100,26 @@
       "duration": "97秒",
       "video": "../videos/lr-doga-teishutsu.mp4",
       "poster": "../assets/lr-doga-teishutsu.png",
-      "ready": true
+      "ready": true,
+      "video_id": "DAY-03",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 97.13,
+      "detail_page": "v2/basics/doga-teishutsu.html",
+      "media_sha256": "81c24cca8aa49eb31704eb595bbbc9329fa7525f11f64d83a5a6599a1387a889"
     },
     {
       "id": "kadaikyoku",
@@ -71,7 +128,26 @@
       "duration": "117秒",
       "video": "../videos/lr-kadaikyoku.mp4",
       "poster": "../assets/lr-kadaikyoku.png",
-      "ready": true
+      "ready": true,
+      "video_id": "DAY-04",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 116.7,
+      "detail_page": "v2/basics/kadaikyoku.html",
+      "media_sha256": "5e2475f93d258727da80823a8d5db39ef5fab0076c24e40a8e141c3a2e2ff381"
     },
     {
       "id": "lineworks-setup",
@@ -81,7 +157,26 @@
       "video": "../videos/lr-lineworks-setup.mp4",
       "poster": "../assets/lr-lineworks-setup.png",
       "ready": true,
-      "group": "initial"
+      "group": "initial",
+      "video_id": "SET-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 93.39,
+      "detail_page": "v2/basics/lineworks-setup.html",
+      "media_sha256": "45112646d3cba80c573214bceb9bfbcd468c827f3d530d4dbccb62bcb07a26c5"
     },
     {
       "id": "lineworks-invite",
@@ -91,7 +186,26 @@
       "video": "../videos/lr-lineworks-invite.mp4",
       "poster": "../assets/lr-lineworks-invite.png",
       "ready": true,
-      "group": "initial"
+      "group": "initial",
+      "video_id": "SET-02",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 93.18,
+      "detail_page": "v2/basics/lineworks-invite.html",
+      "media_sha256": "ab087f06fa0b367495f4563d6899a17493ebb8b81c8b05c1d2af2178d0ea4291"
     },
     {
       "id": "hikitsugi",
@@ -101,7 +215,28 @@
       "video": "../videos/lr-hikitsugi.mp4",
       "poster": "../assets/lr-hikitsugi.png",
       "ready": true,
-      "group": "handover"
+      "group": "handover",
+      "video_id": "OUT-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "context_only",
+        "contexts": [
+          "instructor_handover"
+        ]
+      },
+      "duration_seconds": 187.43,
+      "detail_page": "v2/basics/hikitsugi.html",
+      "media_sha256": "45797446575860fb532b75864c86d29446ae096f5652df1caa56088533f7dce4"
     },
     {
       "id": "lesson-mae",
@@ -110,7 +245,26 @@
       "duration": "65秒",
       "video": "../videos/lr-lesson-mae.mp4",
       "poster": "../assets/lr-lesson-mae.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-02",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 64.85,
+      "detail_page": "v2/basics/lesson-mae.html",
+      "media_sha256": "887604a0a5ffb85f3f75de648e3a951b273172d1ac4cb2fb244b2d14dd97c14a"
     },
     {
       "id": "lesson-tojitsu",
@@ -119,7 +273,26 @@
       "duration": "83秒",
       "video": "../videos/lr-lesson-tojitsu.mp4",
       "poster": "../assets/lr-lesson-tojitsu.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-03",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 83.2,
+      "detail_page": "v2/basics/lesson-tojitsu.html",
+      "media_sha256": "a17992596f54b763ac50f229da8d972dfc9eed718ec2f2f74263dc2f18f0d556"
     },
     {
       "id": "lesson-flow",
@@ -128,7 +301,26 @@
       "duration": "103秒",
       "video": "../videos/lr-lesson-flow.mp4",
       "poster": "../assets/lr-lesson-flow.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 102.6,
+      "detail_page": "v2/basics/lesson-flow.html",
+      "media_sha256": "7d2d28ecfad8fe2b2d705294adf533a1ec2f8739183cda1076761a7659c68619"
     },
     {
       "id": "lesson-naiyo1",
@@ -137,7 +329,26 @@
       "duration": "91秒",
       "video": "../videos/lr-lesson-naiyo1.mp4",
       "poster": "../assets/lr-lesson-naiyo1.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-05",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 91.4,
+      "detail_page": "v2/basics/lesson-naiyo1.html",
+      "media_sha256": "e5bce636807b40900ee6faf716d2d7f106ea02b576c0ad83e687729c308c266a"
     },
     {
       "id": "lesson-naiyo2",
@@ -146,7 +357,26 @@
       "duration": "145秒",
       "video": "../videos/lr-lesson-naiyo2.mp4",
       "poster": "../assets/lr-lesson-naiyo2.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-06",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 144.64,
+      "detail_page": "v2/basics/lesson-naiyo2.html",
+      "media_sha256": "b3efa7ae5a0087b491a36cef22994835b5f1f461faab42fc1d5bb52b0ca27198"
     },
     {
       "id": "furiotoshi",
@@ -155,7 +385,26 @@
       "duration": "134秒",
       "video": "../videos/lr-furiotoshi.mp4",
       "poster": "../assets/lr-furiotoshi.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-04",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 134.33,
+      "detail_page": "v2/basics/furiotoshi.html",
+      "media_sha256": "c9477fb8d5ef6186ca271805ef3d5780f9dbeaa7a2842e12d21f7bb26749f48b"
     },
     {
       "id": "taiken-taio",
@@ -164,7 +413,26 @@
       "duration": "1分20秒",
       "video": "../videos/lr-taiken-taio.mp4",
       "poster": "../assets/lr-taiken-taio.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-07",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 80.29,
+      "detail_page": "v2/basics/taiken-taio.html",
+      "media_sha256": "c95f8f98f0acdba7742c39559a7294d554704c663e3715d293ec77766b6540d3"
     },
     {
       "id": "nyuukai-talk",
@@ -173,7 +441,26 @@
       "duration": "2分16秒",
       "video": "../videos/lr-nyuukai-talk.mp4",
       "poster": "../assets/lr-nyuukai-talk.png",
-      "ready": true
+      "ready": true,
+      "video_id": "LES-08",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 135.63,
+      "detail_page": "v2/basics/nyuukai-talk.html",
+      "media_sha256": "ad2cc9cc16a42e839723ad6ffb38422c797f9b6fee4483d1fc67d0b795d2804f"
     },
     {
       "id": "ryokin",
@@ -182,7 +469,26 @@
       "duration": "84秒",
       "video": "../videos/lr-ryokin.mp4",
       "poster": "../assets/lr-ryokin.png",
-      "ready": true
+      "ready": true,
+      "video_id": "Q-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 83.85,
+      "detail_page": "v2/basics/ryokin.html",
+      "media_sha256": "3ca0ca86cfb6cafc8e3e938b499ffd90fc166cf2c3e1264de4c693aae1c11698"
     },
     {
       "id": "furikae",
@@ -191,7 +497,26 @@
       "duration": "67秒",
       "video": "../videos/lr-furikae.mp4",
       "poster": "../assets/lr-furikae.png",
-      "ready": true
+      "ready": true,
+      "video_id": "Q-02",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 66.71,
+      "detail_page": "v2/basics/furikae.html",
+      "media_sha256": "030b638764d880f3068810ff8ed598502996f20bab6dff4e7dafb7147b7ac519"
     },
     {
       "id": "kaisu",
@@ -200,7 +525,26 @@
       "duration": "84秒",
       "video": "../videos/lr-kaisu.mp4",
       "poster": "../assets/lr-kaisu.png",
-      "ready": true
+      "ready": true,
+      "video_id": "Q-03",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 83.89,
+      "detail_page": "v2/basics/kaisu.html",
+      "media_sha256": "4a8afdfc395a1bdc34fdd3fe27a792b44ef54e3d876fc4063e8ab4c240470237"
     },
     {
       "id": "taikai",
@@ -209,7 +553,58 @@
       "duration": "132秒",
       "video": "../videos/lr-taikai.mp4",
       "poster": "../assets/lr-taikai.png",
-      "ready": true
+      "ready": true,
+      "video_id": "Q-04",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 132.38,
+      "detail_page": "v2/basics/taikai.html",
+      "media_sha256": "77cf03786201408c4db05307a8d21dc214c09cfe658e8e7d7c01cd9f51919ae9"
     }
-  ]
+  ],
+  "schema_version": 1,
+  "standaloneVideos": [
+    {
+      "id": "system-guide",
+      "title": "基本システム",
+      "duration": "1分23秒",
+      "video": "../videos/lr-system-guide.mp4",
+      "poster": "../assets/lr-system-guide.png",
+      "ready": true,
+      "video_id": "SYS-01",
+      "topic_ids": [],
+      "revision": 1,
+      "status": "published",
+      "audiences": [
+        "instructor",
+        "trial_customer"
+      ],
+      "access": {
+        "visibility": "public",
+        "required_roles": []
+      },
+      "ai_guidance": {
+        "enabled": false,
+        "mode": "standard",
+        "contexts": []
+      },
+      "duration_seconds": 83.02,
+      "detail_page": "v2/basics/index.html",
+      "media_sha256": "4d7c0b8db86db2615f086efcaa49f5d6eb8f929e7e3cc68e8dfb0deafcfeb43a"
+    }
+  ],
+  "videoIdReservations": []
 }

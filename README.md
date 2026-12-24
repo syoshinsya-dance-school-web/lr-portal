@@ -39,4 +39,10 @@ https://syoshinsya-dance-school-web.github.io/lr-portal/review/president-2026121
 
 ## 現在の追加実装（20本版）
 
-新ポータルは既存本番URLへ切替済み。今回追加の入会案内トーク・講師引き継ぎはローカル実装段階（未push）。`node scripts/build-v2.mjs` で配備ファイルを生成。確認URLは http://127.0.0.1:8794/lr-portal/v2/new/index.html 。過去の社長確認版18本は履歴として維持する。最新の詳細は docs/portal-spec.md。
+新ポータルは既存本番URLへ切替済み。入会案内トーク・講師引き継ぎは2026-12-23に本番公開済み。`node scripts/build-v2.mjs` で配備ファイルを生成。確認URLは http://127.0.0.1:8794/lr-portal/v2/new/index.html 。過去の社長確認版18本は履歴として維持する。最新の詳細は docs/portal-spec.md。
+
+## 動画管理ID・制作納品（正式運用）
+
+正本：content/learning-catalog.json。自動台帳：docs/generated/video-id-ledger.md、連携データ：content/generated/video_ids.json。20本の既存IDは維持。管理番号・採番・廃止の扱いはdocs/video-id-design.md、追加/差し替えはdocs/video-maintenance.md、制作AI向けはdocs/video-production-delivery.md、LINE AI向けはdocs/line-ai-video-contract.md。
+
+検証：`node scripts/validate-video-ids.mjs --baseline HEAD`、生成：`node scripts/export-video-ids.mjs`、生成差分チェック：`node scripts/export-video-ids.mjs --check`、全テスト：`node --test tests/*.test.mjs`。履歴比較はコミット後には作業開始時SHAを明示する。管理JSONは現在ローカルのみ。push・本番反映・AI案内有効化は未実施。
