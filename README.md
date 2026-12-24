@@ -45,4 +45,4 @@ https://syoshinsya-dance-school-web.github.io/lr-portal/review/president-2026121
 
 正本：content/learning-catalog.json。自動台帳：docs/generated/video-id-ledger.md、連携データ：content/generated/video_ids.json。20本の既存IDは維持。管理番号・採番・廃止の扱いはdocs/video-id-design.md、追加/差し替えはdocs/video-maintenance.md、制作AI向けはdocs/video-production-delivery.md、LINE AI向けはdocs/line-ai-video-contract.md。
 
-検証：`node scripts/validate-video-ids.mjs --baseline HEAD`、生成：`node scripts/export-video-ids.mjs`、生成差分チェック：`node scripts/export-video-ids.mjs --check`、全テスト：`node --test tests/*.test.mjs`。履歴比較はコミット後には作業開始時SHAを明示する。管理JSONは現在ローカルのみ。push・本番反映・AI案内有効化は未実施。
+検証：`node scripts/validate-video-ids.mjs --baseline HEAD`、生成：`node scripts/export-video-ids.mjs`、生成差分チェック：`node scripts/export-video-ids.mjs --check`、全テスト：`node --test tests/*.test.mjs`。履歴比較はコミット後には作業開始時SHAを明示する。管理JSON・実装は開発ブランチ codex/new-portal-development で共有する。GitHub Pagesへの本番反映・AI案内有効化は未実施。今回の区切りと次回の入口は docs/review/video-id-handoff.md。
