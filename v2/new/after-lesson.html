@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日やること | Lr</title>
+  <link rel="stylesheet" href="../assets/learning.css">
+  <link rel="stylesheet" href="../assets/new-theme.css">
+</head>
+<body class="new-portal">
+  <header><div class="portal-brand"><div class="portal-brand-title"><p>Lr · 講師向け</p><h1>今日やること</h1></div><img class="portal-logo" src="../assets/lr-logo.png" alt="ダンススクールLr" width="352" height="355"></div></header>
+  <main>
+    <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">ポータル</a><span aria-hidden="true">›</span><span aria-current="page">今日やること</span></nav>
+    <a class="back" href="index.html">← ポータルへ</a>
+    <p class="muted">やることを選ぶと、操作する画面へ進めます。</p><nav class="tile-grid" aria-label="今日やることの操作"><a class="route-tile" href="https://syoshinsya-dance-school-admin.hacomono.jp/next/#/operation/auth/"><span class="route-icon" aria-hidden="true">✓</span><span>出席をつける</span><small>レッスン開始時</small></a><button class="route-tile" id="daily-report-action" type="button" aria-haspopup="dialog"><span class="route-icon" aria-hidden="true">✎</span><span>日報を出す</span><small>体験があった日・当日中</small></button><a class="route-tile" href="https://lr-video-automation-prod.lr-video-automation-worker.workers.dev/teacher"><span class="route-icon" aria-hidden="true">↑</span><span>【提出】レッスン動画</span><small>当日を含めて3日以内</small></a><a class="route-tile" href="https://script.google.com/macros/s/AKfycbwoNgyM7rSzgebq0ULzHf6rW8Z4kX6fN9Sy2P_6YQOk8VlxmBc-Ovw4OqvmeLpKuOOq/exec?app=kadai"><span class="route-icon" aria-hidden="true">♫</span><span>課題曲を提出する</span><small>次の曲へ替わるレッスンの前日まで</small></a></nav><a class="back bottom-back" href="../basics/tasks.html">やり方を動画で確認する →</a><dialog id="daily-report-dialog" aria-labelledby="daily-report-title"><h2 id="daily-report-title">LINEで「今日の日報」を開く</h2><ol><li>LINEを開いて、<strong>自分の講師グループ</strong>へ。</li><li>「メニュー」と送る。</li><li><strong>「今日の日報」</strong>をタップして入力。</li></ol><p class="muted">日報はグループごとの入口から開きます。以前のリンクではなく、いま表示されたボタンを使ってください。</p><form method="dialog"><button class="action secondary">閉じる</button></form></dialog>
+  </main>
+  <footer>ダンススクールLr</footer>
+<script type="module" src="../assets/daily-report.mjs"></script>
+</body>
+</html>

@@ -12,6 +12,12 @@ export function sitePath(pathname) {
   let path;
   try { path = decodeURIComponent(pathname).replace(/^\/lr-portal(?=\/|$)/, ''); } catch { return null; }
   if (path === '' || path.endsWith('/')) path += 'index.html';
+  if (path.startsWith('/v2/')) {
+    const inner=path.slice(3);
+    if (/^\/faq\/(?:index\.html|faq-data\.json|faq-refresh\.css)$/.test(inner)) return resolve(root,'.'+path);
+    const allowed=sitePath(inner);
+    return allowed ? resolve(root,'v2',allowed.slice(root.endsWith(sep) ? root.length : root.length+1)) : null;
+  }
   if (!/^\/(?:index\.html|portal-data\.json|video-submission\.mjs|(?:basics|new|guide)\/[a-z0-9-]+\.html|assets\/[a-z0-9-]+\.(?:css|mjs|png)|videos\/[a-z0-9-]+\.mp4)$/.test(path)) return null;
   const full = resolve(root, '.' + path);
   return full.startsWith(root.endsWith(sep) ? root : root + sep) ? full : null;
@@ -30,6 +36,10 @@ export function createPreviewServer() {
     const headers = {'content-type':mime[extname(file)],'cache-control':'no-store','accept-ranges':'bytes'};
     if (pathname === '/lr-portal/new/faq.html' || pathname === '/new/faq.html') {
       const body=Buffer.from((await readFile(file,'utf8')).replaceAll('https://syoshinsya-dance-school-web.github.io/lr-faq/','/lr-faq/'));
+      res.writeHead(200,{...headers,'content-length':body.length});res.end(req.method==='HEAD'?undefined:body);return;
+    }
+    if (faqFile === 'index.html') {
+      const body=Buffer.from((await readFile(file,'utf8')).replaceAll('href="${escape(video.url)}"','href="/lr-portal/v2/basics/hikitsugi.html"'));
       res.writeHead(200,{...headers,'content-length':body.length});res.end(req.method==='HEAD'?undefined:body);return;
     }
     if (!faqFile && extname(file) === '.json' && enabled) {

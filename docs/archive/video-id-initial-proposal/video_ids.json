@@ -1,0 +1,122 @@
+[
+ {
+  "id": "SYS-01",
+  "category": "基本システム",
+  "title": "基本システムの説明",
+  "file": "lr-system-guide.mp4"
+ },
+ {
+  "id": "DAY-01",
+  "category": "日々やること",
+  "title": "チェックイン",
+  "file": "lr-checkin.mp4"
+ },
+ {
+  "id": "DAY-02",
+  "category": "日々やること",
+  "title": "日報（体験レッスン）",
+  "file": "lr-nippo-taiken.mp4"
+ },
+ {
+  "id": "DAY-03",
+  "category": "日々やること",
+  "title": "動画提出の決まり",
+  "file": "lr-doga-teishutsu.mp4"
+ },
+ {
+  "id": "DAY-04",
+  "category": "日々やること",
+  "title": "課題曲提出の決まり",
+  "file": "lr-kadaikyoku.mp4"
+ },
+ {
+  "id": "SET-01",
+  "category": "初期設定",
+  "title": "LINE WORKSの初期設定",
+  "file": "lr-lineworks-setup.mp4"
+ },
+ {
+  "id": "SET-02",
+  "category": "初期設定",
+  "title": "新入会の生徒さんをグループLINEに招待",
+  "file": "lr-lineworks-invite.mp4"
+ },
+ {
+  "id": "LES-01",
+  "category": "レッスン",
+  "title": "レッスン全体の流れ",
+  "file": "lr-lesson-flow.mp4"
+ },
+ {
+  "id": "LES-02",
+  "category": "レッスン",
+  "title": "レッスン前の確認と準備",
+  "file": "lr-lesson-mae.mp4"
+ },
+ {
+  "id": "LES-03",
+  "category": "レッスン",
+  "title": "レッスン当日の決まり",
+  "file": "lr-lesson-tojitsu.mp4"
+ },
+ {
+  "id": "LES-04",
+  "category": "レッスン",
+  "title": "振り落としの進め方",
+  "file": "lr-furiotoshi.mp4"
+ },
+ {
+  "id": "LES-05",
+  "category": "レッスン",
+  "title": "各パートの教え方①（ストレッチ・筋トレ・アイソレ＆リズム）",
+  "file": "lr-lesson-naiyo1.mp4"
+ },
+ {
+  "id": "LES-06",
+  "category": "レッスン",
+  "title": "各パートの教え方②（振り入れ・声かけ・空気づくり）",
+  "file": "lr-lesson-naiyo2.mp4"
+ },
+ {
+  "id": "LES-07",
+  "category": "レッスン",
+  "title": "体験者への対応",
+  "file": "lr-taiken-taio.mp4"
+ },
+ {
+  "id": "LES-08",
+  "category": "レッスン",
+  "title": "入会案内トーク",
+  "file": "lr-nyuukai-talk.mp4"
+ },
+ {
+  "id": "Q-01",
+  "category": "生徒に聞かれたら",
+  "title": "料金",
+  "file": "lr-ryokin.mp4"
+ },
+ {
+  "id": "Q-02",
+  "category": "生徒に聞かれたら",
+  "title": "振替",
+  "file": "lr-furikae.mp4"
+ },
+ {
+  "id": "Q-03",
+  "category": "生徒に聞かれたら",
+  "title": "チケット制（フリー会員）",
+  "file": "lr-kaisu.mp4"
+ },
+ {
+  "id": "Q-04",
+  "category": "生徒に聞かれたら",
+  "title": "退会",
+  "file": "lr-taikai.mp4"
+ },
+ {
+  "id": "OUT-01",
+  "category": "退任",
+  "title": "講師の引き継ぎルール",
+  "file": "lr-hikitsugi.mp4"
+ }
+]

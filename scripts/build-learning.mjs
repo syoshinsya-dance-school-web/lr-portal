@@ -91,7 +91,7 @@ export async function buildLearning() {
     let body = cards(themes.filter(t=>!t.group));
     for(const group of (category.groups || []).filter(g=>typeof g==='object')) {
       const groupThemes=themes.filter(t=>t.group===group.id);
-      if(groupThemes.length) body+=`<section class="learning-group" aria-labelledby="group-${escape(group.id)}"><h2 id="group-${escape(group.id)}">${escape(group.title)}</h2><p class="muted">${escape(group.description || '')}</p>${cards(groupThemes)}</section>`;
+      if(groupThemes.length) body+=`<section class="learning-group" aria-labelledby="group-${escape(group.id)}"><h2 id="group-${escape(group.id)}">${escape(group.title)}</h2><p class="muted">${escape(group.description || '')}</p>${group.compact ? `<nav aria-label="${escape(group.title)}">${groupThemes.map(t=>`<a class="back" href="${escape(t.id)}.html">▶ ${escape(t.title)}（前任講師向け・${escape(t.duration)}） →</a>`).join('')}</nav>` : cards(groupThemes)}</section>`;
     }
     if (category.id === 'lesson') {
       const links = lessonExamples.map(item => `<a class="route-tile" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escape(item.title)}</span><small>動画を開く（別タブ）</small></a>`).join('');

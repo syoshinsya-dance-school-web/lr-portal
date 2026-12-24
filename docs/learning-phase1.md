@@ -47,3 +47,9 @@
 17本×3＝51見出しを承認済みとして詳細ページへ適用。各見出しの直下に既存の要点本文を常時表示し、数値・期限・事務局への案内を省略しない。基本システムは動画のみのまま。確認資料も適用済みへ更新。
 
 新画面は黄色を主役、ピンクを補助、白を本文・カードの土台にする。公式サイトの黄色 #fff05e、ピンク #f5a1c0 を参照し、黄色の主要ボタンには濃い文字を使用。新画面専用 assets/new-theme.css に限定し、旧・本番には反映しない。
+
+## 現在の20本版・v2配備ファイル
+
+`node scripts/build-learning.mjs`、`node scripts/build-heading-review.mjs`、`node scripts/build-v2.mjs` の順で生成。v2/には新ページ・素材・FAQを配置する。過去の社長確認スナップショットは再生成しない。現在の媒体検証は docs/review/video-verification-current.json、見出し確認は docs/review/video-headings-current.md。基本システム1＋詳細19本、見出し57件。テストは `node --test tests/*.test.mjs` とFAQ側の既存テストを実行する。プレビューはv2/にも対応し、FAQと動画のRange、資料非公開を確認する。
+
+本番v2/FAQにある条件確認待ち8件の注意表示も配備生成時に保持する。FAQ元データの回答・IDは変更しない。

@@ -36,3 +36,7 @@ AIが必要な確認を行うコマンド:
 https://syoshinsya-dance-school-web.github.io/lr-portal/review/president-20261216/
 
 トップから動画18本、FAQ35件、実行・申請先、マニュアルを確認できる固定プレビュー。公開記録は [社長確認用プレビュー](docs/president-preview-2026-12-16.md)。旧の本番ルートは変更せず、正式切替は未実施。
+
+## 現在の追加実装（20本版）
+
+新ポータルは既存本番URLへ切替済み。今回追加の入会案内トーク・講師引き継ぎはローカル実装段階（未push）。`node scripts/build-v2.mjs` で配備ファイルを生成。確認URLは http://127.0.0.1:8794/lr-portal/v2/new/index.html 。過去の社長確認版18本は履歴として維持する。最新の詳細は docs/portal-spec.md。

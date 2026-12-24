@@ -9,6 +9,12 @@
           "id": "initial",
           "title": "初期設定・新しい生徒の招待",
           "description": "担当を始めるとき・新しい生徒が入会したときに確認"
+        },
+        {
+          "id": "handover",
+          "title": "担当を引き継ぐとき",
+          "description": "前任講師向け。担当を後任へ引き継ぐときに確認",
+          "compact": true
         }
       ],
       "preview": "",
@@ -88,6 +94,16 @@
       "group": "initial"
     },
     {
+      "id": "hikitsugi",
+      "category": "tasks",
+      "title": "講師引き継ぎルール",
+      "duration": "3分07秒",
+      "video": "../videos/lr-hikitsugi.mp4",
+      "poster": "../assets/lr-hikitsugi.png",
+      "ready": true,
+      "group": "handover"
+    },
+    {
       "id": "lesson-mae",
       "category": "lesson",
       "title": "レッスン前の決まり",
@@ -148,6 +164,15 @@
       "duration": "1分20秒",
       "video": "../videos/lr-taiken-taio.mp4",
       "poster": "../assets/lr-taiken-taio.png",
+      "ready": true
+    },
+    {
+      "id": "nyuukai-talk",
+      "category": "lesson",
+      "title": "入会案内トーク",
+      "duration": "2分16秒",
+      "video": "../videos/lr-nyuukai-talk.mp4",
+      "poster": "../assets/lr-nyuukai-talk.png",
       "ready": true
     },
     {

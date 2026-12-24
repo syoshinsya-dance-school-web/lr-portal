@@ -4,10 +4,10 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-test('the complete 18-video set has unique media, checked bytes and reachable learning cards',async()=>{
+test('the complete 20-video set has unique media, checked bytes and reachable learning cards',async()=>{
  const catalog=JSON.parse(await read('content/learning-catalog.json'));
- const records=JSON.parse(await read('docs/review/video-verification-2026-12-16.json'));
- assert.equal(records.length,18);assert.equal(new Set(records.map(r=>r.file)).size,18);assert.equal(catalog.themes.length,17);
+ const records=JSON.parse(await read('docs/review/video-verification-current.json'));
+ assert.equal(records.length,20);assert.equal(new Set(records.map(r=>r.file)).size,20);assert.equal(catalog.themes.length,19);
  for(const record of records){
   const actual=createHash('sha256').update(await readFile(new URL('videos/'+record.file,root))).digest('hex');assert.equal(actual,record.sha256);
   const page=await read(record.page);assert.ok(page.includes('../videos/'+record.file),record.id);
@@ -33,10 +33,10 @@ test('daily actions reuse real execution destinations and disclose the group-spe
  assert.ok((await read('basics/kadaikyoku.html')).includes(kadai.replaceAll('&','&amp;')));
  for(const id of ['lineworks-setup','lineworks-invite']){const page=await read('basics/'+id+'.html');assert.match(page,/操作する場所：LINE WORKSアプリ/);assert.doesNotMatch(page,/href="#"|lineworks:\/\//);}
 });
-test('51 approved headings appear with the original points and the system guide stays video only',async()=>{
- const entries=JSON.parse(await read('content/heading-proposals.json'));assert.equal(entries.length,18);
+test('57 approved headings appear with the original points and the system guide stays video only',async()=>{
+ const entries=JSON.parse(await read('content/heading-proposals.json'));assert.equal(entries.length,20);
  for(const entry of entries){assert.equal(entry.headings.length,entry.id==='system-guide'?0:3);assert.equal(entry.originalPoints.length,entry.id==='system-guide'?0:3);assert.equal(entry.status,entry.id==='system-guide'?'video_only':'approved');assert.ok(await read(entry.source));}
- const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,51);assert.match(html,/本画面へ適用済み/);
+ const html=await read('new/headings-review.html');assert.equal((html.match(/class="proposal-pair"/g)||[]).length,57);assert.match(html,/本画面へ適用済み/);
  for(const entry of entries.filter(e=>e.status==='approved')){const page=await read('basics/'+entry.id+'.html');assert.equal((page.match(/class="point-heading"/g)||[]).length,3);assert.equal((page.match(/class="point-original"/g)||[]).length,3);for(const heading of entry.headings)assert.ok(page.includes(heading));const source=await read(entry.source);const original=source.match(/<ol class="points">([\s\S]*?)<\/ol>/)[1];for(const match of original.matchAll(/<li>([\s\S]*?)<\/li>/g))assert.ok(page.includes(match[1]),entry.id+' retains original point');}
 });
 test('review corrections match the current invitation UI and keep withdrawal decisions with the office',async()=>{
