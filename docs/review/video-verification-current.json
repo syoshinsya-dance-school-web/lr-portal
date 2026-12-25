@@ -18,8 +18,8 @@
   {
     "id": "checkin",
     "file": "lr-checkin.mp4",
-    "sha256": "f2ea7f6507bad7df3ce2e3be8fce5eccf772a869c9b6ebf2cc19bd3aa22f0997",
-    "duration": "00:00:55.59",
+    "sha256": "68db365ba33ee790940ca2e445622f6e523867a2fe44f6bbd6ffb6447569b384",
+    "duration": "00:01:46.10",
     "decode": "OK",
     "page": "basics/checkin.html"
   },
